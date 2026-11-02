@@ -353,12 +353,17 @@ ${partnerObserverCleanup}`);
   </section>`;
     const galleryMarkup = `
   <style>
-    .gforce-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .gforce-gallery-item { position: relative; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; background: #111; }
-    .gforce-gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.82); transition: transform 300ms ease, filter 300ms ease; }
-    .gforce-gallery-item:hover img { transform: scale(1.05); filter: saturate(1); }
-    .gforce-gallery-item figcaption { position: absolute; right: 10px; bottom: 8px; color: #fff; font-size: 10px; letter-spacing: 0.16em; text-shadow: 0 1px 3px #000; }
-    @media (max-width: 760px) { .gforce-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gforce-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .gforce-gallery-item { position: relative; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; background: #111; isolation: isolate; }
+    .gforce-gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88); transition: transform 400ms ease, filter 400ms ease; z-index: -2; }
+    .gforce-gallery-item::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(33, 13, 3, 0.96) 0%, rgba(33, 13, 3, 0.82) 31%, rgba(33, 13, 3, 0.22) 62%, transparent 100%); }
+    .gforce-gallery-item:hover img { transform: scale(1.04); filter: saturate(1); }
+    .gforce-gallery-copy { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; justify-content: center; width: min(52%, 330px); padding: clamp(18px, 3vw, 36px); color: #fff; }
+    .gforce-gallery-copy small { margin-bottom: 12px; color: var(--color-accent-500); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+    .gforce-gallery-copy strong { font-family: var(--font-heading); font-size: clamp(22px, 3vw, 42px); line-height: 0.94; text-transform: uppercase; }
+    .gforce-gallery-copy span { margin-top: 14px; color: var(--color-neutral-300); font-size: 12px; line-height: 1.5; }
+    .gforce-gallery-item figcaption { position: absolute; right: 14px; bottom: 12px; color: #fff; font-size: 10px; letter-spacing: 0.16em; text-shadow: 0 1px 3px #000; }
+    @media (max-width: 760px) { .gforce-gallery-grid { grid-template-columns: 1fr; } }
   </style>
   <section id="gallery" data-screen-label="Gallery" style="border-top: 1px solid color-mix(in srgb, var(--color-bg) 14%, transparent); background: #070707;">
     <div style="max-width: 1280px; margin: 0 auto; padding: 80px clamp(16px, 5vw, 64px);">
@@ -381,7 +386,7 @@ ${partnerObserverCleanup}`);
             "44.00s", "45.00s", "46.00s", "48.00s", "50.00s", "52.00s", "53.00s", "55.00s",
             "56.00s", "57.00s", "58.00s", "59.00s", "60.00s", "63.00s", "64.00s", "66.00s"
           ];
-          return `<figure class="gforce-gallery-item"><img src="assets/gallery/frame-${frameNumber}-${frameNames[index]}.jpg" alt="G Force Security field frame ${index + 1}" loading="lazy"><figcaption>${String(index + 1).padStart(2, "0")}</figcaption></figure>`;
+          return `<figure class="gforce-gallery-item"><img src="assets/gallery/frame-${frameNumber}-${frameNames[index]}.jpg" alt="G Force Security field frame ${index + 1}" loading="lazy"><div class="gforce-gallery-copy"><small>G Force Security / ${String(index + 1).padStart(2, "0")}</small><strong>Security in motion.</strong><span>People, preparation and protection in the field.</span></div><figcaption>${String(index + 1).padStart(2, "0")}</figcaption></figure>`;
         }).join("")}
       </div>
     </div>
