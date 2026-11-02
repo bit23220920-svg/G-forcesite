@@ -386,7 +386,57 @@ ${partnerObserverCleanup}`);
             "44.00s", "45.00s", "46.00s", "48.00s", "50.00s", "52.00s", "53.00s", "55.00s",
             "56.00s", "57.00s", "58.00s", "59.00s", "60.00s", "63.00s", "64.00s", "66.00s"
           ];
-          return `<figure class="gforce-gallery-item"><img src="assets/gallery/frame-${frameNumber}-${frameNames[index]}.jpg" alt="G Force Security providing security at a graduation event, frame ${index + 1}" loading="lazy"><div class="gforce-gallery-copy"><small>G Force Security / ${String(index + 1).padStart(2, "0")}</small><strong>Graduation event security.</strong><span>Professional security and guest support for a safe, well-organised graduation ceremony.</span></div><figcaption>${String(index + 1).padStart(2, "0")}</figcaption></figure>`;
+          const galleryCaptions = [
+            ["Security vehicle on standby.", "A visible G Force presence at the graduation venue."],
+            ["Procession route coverage.", "Security supporting the ceremony procession as it enters the venue."],
+            ["Marching band escort.", "Coordinating safe movement through the graduation grounds."],
+            ["Graduate arrival support.", "Helping graduates and guests move safely into position."],
+            ["Graduate procession.", "Maintaining an orderly route for the graduating class."],
+            ["Guest access control.", "Managing the entrance line and guiding guests through the event."],
+            ["Vehicle-side security.", "A G Force patrol vehicle positioned for event support."],
+            ["Ceremony crowd support.", "Keeping movement calm as graduates gather for the ceremony."],
+            ["Grounds patrol.", "Security personnel monitoring activity around the venue."],
+            ["Guest assistance.", "Supporting guests and responding to event needs on the ground."],
+            ["Venue entrance watch.", "A monitored entry point for the indoor graduation ceremony."],
+            ["Indoor access monitoring.", "Maintaining a secure flow into the ceremony hall."],
+            ["Security team deployment.", "G Force officers positioned among arriving graduates and guests."],
+            ["Ceremony hall security.", "Supporting a safe and welcoming indoor ceremony."],
+            ["Graduate seating support.", "Helping graduates settle safely into the ceremony seating."],
+            ["Guest seating support.", "Guiding guests and maintaining an orderly seating area."],
+            ["Ceremony floor coverage.", "Security presence across the graduation hall."],
+            ["Graduates on parade.", "Protecting the procession as graduates cross the grounds."],
+            ["Patrol vehicles deployed.", "G Force vehicles positioned to support the event perimeter."],
+            ["Band procession security.", "Keeping the procession route clear and coordinated."],
+            ["Graduation party protection.", "Supporting graduates and guests during the outdoor celebration."],
+            ["Graduate movement support.", "Guiding the graduating class safely through the venue."],
+            ["Event officer on duty.", "A G Force officer ready to assist guests and staff."],
+            ["Queue management.", "Maintaining a clear and orderly route for arriving graduates."],
+            ["Perimeter observation.", "Monitoring the venue edge and surrounding activity."],
+            ["Arrival area patrol.", "G Force personnel supporting safe movement around the entrance."],
+            ["Professional event presence.", "A uniformed officer providing reassurance at the ceremony."],
+            ["Guest movement support.", "Helping guests navigate the graduation grounds safely."],
+            ["Close support for graduates.", "G Force officers assisting the ceremony party on the move."],
+            ["Graduate procession watch.", "Security coverage alongside the graduating class."],
+            ["Officer ready to assist.", "A G Force officer supporting guests inside the event space."],
+            ["Ceremony queue control.", "Keeping guest and graduate movement organised."],
+            ["Indoor crowd monitoring.", "A broad view of the ceremony hall under security coverage."],
+            ["Dedicated event officer.", "A G Force officer stationed inside the venue."],
+            ["Stage access security.", "Monitoring movement around the graduation stage."],
+            ["Stage and hall coverage.", "Security supporting the formal ceremony programme."],
+            ["Graduate presentation support.", "Protecting the stage area during presentations."],
+            ["Audience safety coverage.", "Supporting a calm and secure ceremony audience."],
+            ["Graduate seating watch.", "Maintaining order among graduates inside the hall."],
+            ["Procession exit support.", "Guiding the ceremony party safely back outside."],
+            ["Outdoor officer patrol.", "Security coverage across the graduation grounds."],
+            ["Band route management.", "Helping the marching band move safely through the venue."],
+            ["Guest arrival watch.", "Monitoring arrivals and supporting a smooth event entrance."],
+            ["Perimeter security.", "A G Force officer keeping watch around the venue."],
+            ["Celebration crowd support.", "Helping guests move safely during the outdoor celebration."],
+            ["Event grounds patrol.", "Maintaining a professional security presence among guests."],
+            ["Celebration movement support.", "Supporting safe movement as the graduation event concludes."],
+            ["Vehicle and perimeter watch.", "A G Force officer securing the event perimeter."]
+          ][index];
+          return `<figure class="gforce-gallery-item"><img src="assets/gallery/frame-${frameNumber}-${frameNames[index]}.jpg" alt="G Force Security: ${galleryCaptions[0]} at a graduation event" loading="lazy"><div class="gforce-gallery-copy"><small>G Force Security / ${String(index + 1).padStart(2, "0")}</small><strong>${galleryCaptions[0]}</strong><span>${galleryCaptions[1]}</span></div><figcaption>${String(index + 1).padStart(2, "0")}</figcaption></figure>`;
         }).join("")}
       </div>
     </div>
