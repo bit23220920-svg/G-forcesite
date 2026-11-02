@@ -237,6 +237,9 @@ document.addEventListener('DOMContentLoaded', async function() {
       .replace(">Equipped</span>", ">Scope</span>")
       .replace(">Deploy this unit<svg", ">Enquire about service<svg")
       .replace("(s.active + 1) % 4", "(s.active + 1) % this.services.length");
+    const serviceLifecycleMarker = "componentDidUpdate(prevProps, prevState) {\n    if (prevState.menuOpen";
+    if (!template.includes(serviceLifecycleMarker)) throw new Error('Could not find service lifecycle update handler.');
+    template = template.replace(serviceLifecycleMarker, "componentDidUpdate(prevProps, prevState) {\n    prevState = prevState || {};\n    if (prevState.menuOpen");
     const serviceImageMarker = '<img ref="{{ imgRef }}" src="{{ cur.img }}" alt="{{ cur.title }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: {{ imgFilter }};">';
     if (!template.includes(serviceImageMarker)) throw new Error('Could not find the Services image panel.');
     template = template.replace(serviceImageMarker, serviceImageMarker + `
