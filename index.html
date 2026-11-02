@@ -259,6 +259,9 @@ document.addEventListener('DOMContentLoaded', async function() {
               <span style="display: block; margin-top: 16px; color: var(--color-neutral-300); font-size: 13px; line-height: 1.6;">{{ cur.desc }}</span>
             </div>
           </div>`);
+    template = template
+      .replace('<img src="{{ cur.img }}" alt="" aria-hidden="true"', '<img src="about:blank" data-service-src="{{ cur.img }}" alt="" aria-hidden="true"')
+      .replace('<img ref="{{ imgRef }}" src="{{ cur.img }}" alt="{{ cur.title }}"', '<img ref="{{ imgRef }}" src="about:blank" data-service-src="{{ cur.img }}" alt="{{ cur.title }}"');
     const servicePhotoModeDefault = '&quot;default&quot;: &quot;Black &amp; white&quot;';
     if (!template.includes(servicePhotoModeDefault)) throw new Error('Could not find the Services photo mode default.');
     template = template.replace(servicePhotoModeDefault, '&quot;default&quot;: &quot;Black &amp; white&quot;');
@@ -946,6 +949,17 @@ ${partnerObserverCleanup}`);
     // preserve ordering (React before ReactDOM before Babel before text/babel).
     const doc = new DOMParser().parseFromString(template, 'text/html');
     document.documentElement.replaceWith(doc.documentElement);
+    const syncServiceImages = () => {
+      document.querySelectorAll('img[data-service-src]').forEach((image) => {
+        const source = image.getAttribute('data-service-src');
+        if (source && !source.includes('{{') && image.getAttribute('src') !== source) {
+          image.setAttribute('src', source);
+        }
+      });
+    };
+    syncServiceImages();
+    const serviceImageObserver = new MutationObserver(syncServiceImages);
+    serviceImageObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-service-src'] });
     const galleryLightbox = document.createElement('div');
     galleryLightbox.setAttribute('hidden', '');
     galleryLightbox.setAttribute('role', 'dialog');
