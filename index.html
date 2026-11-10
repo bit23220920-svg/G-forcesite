@@ -373,6 +373,11 @@ ${partnerObserverCleanup}`);
     .gforce-gallery-collections-window { width: 100%; overflow: hidden; padding: 4px 4px 18px; touch-action: pan-y; cursor: grab; }
     .gforce-gallery-collections-window.is-dragging { cursor: grabbing; user-select: none; }
     .gforce-gallery-collections { display: flex; width: max-content; gap: 18px; will-change: transform; }
+    .gforce-gallery-collections.is-looping { animation: gallery-collections-move-right 28s linear infinite; }
+    @keyframes gallery-collections-move-right {
+      from { transform: translate3d(-33.333333%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
     .gforce-gallery-card { position: relative; display: block; width: 220px; flex: 0 0 220px; aspect-ratio: 9 / 16; padding: 0; overflow: hidden; border: 0; border-radius: 22px; background: #171717; color: #fff; text-align: left; cursor: pointer; isolation: isolate; box-shadow: 0 12px 30px rgba(0, 0, 0, .28); }
     .gforce-gallery-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.08) 25%, rgba(0,0,0,.82) 100%); }
     .gforce-gallery-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
@@ -412,7 +417,9 @@ ${partnerObserverCleanup}`);
       .gforce-story-overlay { padding: 0; }
       .gforce-story-viewer { width: 100%; height: 100%; max-height: 100%; border-radius: 0; }
     }
-    @media (prefers-reduced-motion: reduce) { .gforce-gallery-collections { will-change: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gforce-gallery-collections.is-looping { animation-duration: 56s; }
+    }
     .gforce-gallery-item { position: relative; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; background: #111; isolation: isolate; cursor: zoom-in; }
     .gforce-gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88); transition: transform 400ms ease, filter 400ms ease; z-index: -2; }
     .gforce-gallery-item::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(33, 13, 3, 0.96) 0%, rgba(33, 13, 3, 0.82) 31%, rgba(33, 13, 3, 0.22) 62%, transparent 100%); }
@@ -1025,87 +1032,92 @@ ${partnerObserverCleanup}`);
         galleryCollections.appendChild(clone);
       });
     }
-    let galleryLoopDistance = 0;
-    let galleryOffset = 0;
-    let galleryLastFrameTime = 0;
+    galleryCollections.classList.add('is-looping');
+    const getGalleryAnimation = (track) => track.getAnimations().find((animation) => animation.effect && animation.effect.target === track);
+    if (!getGalleryAnimation(galleryCollections)) {
+      throw new Error('Could not start the gallery collection animation.');
+    }
     let galleryDragPointer = null;
+    let galleryDragWindow = null;
+    let galleryDragTrack = null;
+    let galleryDragAnimation = null;
     let galleryDragStartX = 0;
     let galleryDragLastX = 0;
     let galleryDragMoved = false;
     let suppressGalleryClick = false;
-    const normalizeGalleryOffset = () => {
-      if (galleryLoopDistance <= 0) return;
-      galleryOffset = ((galleryOffset % galleryLoopDistance) + galleryLoopDistance) % galleryLoopDistance - galleryLoopDistance;
+    const seekGalleryBy = (delta, track) => {
+      const animation = getGalleryAnimation(track);
+      if (!animation) return;
+      const duration = Number(animation.effect.getTiming().duration);
+      const firstCard = track.children[0];
+      const repeatedCard = track.children[galleryGroups.length];
+      const distance = repeatedCard.getBoundingClientRect().left - firstCard.getBoundingClientRect().left;
+      if (!Number.isFinite(duration) || distance <= 0) return;
+      const currentTime = Number(animation.currentTime) || 0;
+      animation.currentTime = ((currentTime + delta * duration / distance) % duration + duration) % duration;
     };
-    const updateGalleryLoopDistance = () => {
-      const firstRepeatedCard = galleryCollections.children[galleryGroups.length];
-      if (!firstRepeatedCard) {
-        throw new Error('Could not measure the gallery collection loop.');
-      }
-      const nextDistance = firstRepeatedCard.offsetLeft - galleryCollections.firstElementChild.offsetLeft;
-      if (nextDistance <= 0) {
-        throw new Error('Gallery collection loop distance must be positive.');
-      }
-      galleryLoopDistance = nextDistance;
-      normalizeGalleryOffset();
-    };
-    updateGalleryLoopDistance();
-    window.addEventListener('resize', updateGalleryLoopDistance);
-    galleryCollectionsWindow.addEventListener('pointerdown', (event) => {
+    window.addEventListener('pointerdown', (event) => {
+      const target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      const dragWindow = target.closest('.gforce-gallery-collections-window');
+      if (!dragWindow) return;
       if (event.button !== 0 && event.pointerType === 'mouse') return;
+      const dragTrack = dragWindow.querySelector('.gforce-gallery-collections');
+      const dragAnimation = dragTrack && getGalleryAnimation(dragTrack);
+      if (!dragTrack || !dragAnimation) return;
       galleryDragPointer = event.pointerId;
+      galleryDragWindow = dragWindow;
+      galleryDragTrack = dragTrack;
+      galleryDragAnimation = dragAnimation;
       galleryDragStartX = event.clientX;
       galleryDragLastX = event.clientX;
       galleryDragMoved = false;
-      galleryCollectionsWindow.classList.add('is-dragging');
+      galleryDragAnimation.pause();
+      galleryDragWindow.classList.add('is-dragging');
     });
-    galleryCollectionsWindow.addEventListener('pointermove', (event) => {
+    window.addEventListener('pointermove', (event) => {
       if (event.pointerId !== galleryDragPointer) return;
       const delta = event.clientX - galleryDragLastX;
       if (Math.abs(event.clientX - galleryDragStartX) > 5 && !galleryDragMoved) {
         galleryDragMoved = true;
-        galleryCollectionsWindow.setPointerCapture(event.pointerId);
+        galleryDragWindow.setPointerCapture(event.pointerId);
       }
       galleryDragLastX = event.clientX;
-      galleryOffset += delta;
-      normalizeGalleryOffset();
+      seekGalleryBy(delta, galleryDragTrack);
     });
     const finishGalleryDrag = (event) => {
       if (event.pointerId !== galleryDragPointer) return;
-      if (galleryDragMoved) {
-        suppressGalleryClick = true;
-        window.setTimeout(() => { suppressGalleryClick = false; }, 0);
-      }
+      if (galleryDragMoved) suppressGalleryClick = true;
       galleryDragPointer = null;
-      galleryCollectionsWindow.classList.remove('is-dragging');
-      if (galleryCollectionsWindow.hasPointerCapture(event.pointerId)) {
-        galleryCollectionsWindow.releasePointerCapture(event.pointerId);
+      galleryDragWindow.classList.remove('is-dragging');
+      if (galleryDragWindow.hasPointerCapture(event.pointerId)) {
+        galleryDragWindow.releasePointerCapture(event.pointerId);
       }
+      galleryDragWindow = null;
+      galleryDragTrack = null;
+      galleryDragAnimation.play();
+      galleryDragAnimation = null;
     };
-    galleryCollectionsWindow.addEventListener('pointerup', finishGalleryDrag);
-    galleryCollectionsWindow.addEventListener('pointercancel', finishGalleryDrag);
-    galleryCollectionsWindow.addEventListener('keydown', (event) => {
+    window.addEventListener('pointerup', finishGalleryDrag);
+    window.addEventListener('pointercancel', finishGalleryDrag);
+    window.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      const dragWindow = target.closest('.gforce-gallery-collections-window');
+      const track = dragWindow && dragWindow.querySelector('.gforce-gallery-collections');
       event.preventDefault();
-      galleryOffset += event.key === 'ArrowRight' ? -galleryGroups.length * 238 : galleryGroups.length * 238;
-      normalizeGalleryOffset();
+      seekGalleryBy(event.key === 'ArrowRight' ? -galleryGroups.length * 238 : galleryGroups.length * 238, track);
     });
-    galleryCollections.addEventListener('click', (event) => {
-      if (suppressGalleryClick && event.target instanceof Element && event.target.closest('.gforce-gallery-card')) {
+    window.addEventListener('click', (event) => {
+      if (!suppressGalleryClick) return;
+      suppressGalleryClick = false;
+      const target = event.target;
+      if (target && typeof target.closest === 'function' && target.closest('.gforce-gallery-card')) {
         event.preventDefault();
-        event.stopPropagation();
+        event.stopImmediatePropagation();
       }
     }, true);
-    const animateGalleryCollections = (timestamp) => {
-      if (galleryLastFrameTime) {
-        galleryOffset += Math.min(timestamp - galleryLastFrameTime, 50) * 0.035;
-        normalizeGalleryOffset();
-      }
-      galleryCollections.style.transform = 'translate3d(' + galleryOffset + 'px, 0, 0)';
-      galleryLastFrameTime = timestamp;
-      window.requestAnimationFrame(animateGalleryCollections);
-    };
-    window.requestAnimationFrame(animateGalleryCollections);
 
     const storyOverlay = document.createElement('div');
     storyOverlay.className = 'gforce-story-overlay';
