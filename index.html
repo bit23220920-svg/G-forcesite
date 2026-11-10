@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     // Edit the company copy here; these values are rendered into the page below.
     const editableSiteContent = {
-      history: "Founded in 2020, G Force Security is a Zambian-owned company focused on modernising security. The company profile describes its growth through security personnel and technology, serving residential, commercial, government and industrial customers across Zambia.",
+      history: "Founded in 2020, G Force Security is a Zambian-owned company focused on modernising security. We serve residential, commercial, government and industrial customers across Zambia with trained security personnel and technology.",
       vision: "To be the world's most trusted force, guaranteeing safety wherever we are deployed.",
       purpose: "To provide world-class safety and protection services through skilled personnel, strong systems, and uncompromising standards—wherever we are deployed.",
       coreValues: [
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         ["Professionalism", "Conduct ourselves with respect, competence and confidence in every engagement."],
         ["Commitment to Safety", "Prioritize safety for clients, the public and our people above all else."]
       ],
-      operations: "Based in Lusaka, G Force Security describes serving customers throughout Zambia. The company profile names residential, commercial, government and industrial customers, including mining, oil and gas, warehousing, retail, embassies, offices and hospitals.",
+      operations: "Based in Lusaka, we serve customers across Zambia in residential, commercial, government and industrial settings, including mining, oil and gas, warehousing, retail, embassies, offices and hospitals.",
       partners: [
         { name: "ECZ", logoIndex: 5 },
         { name: "Pinacle Mall", logoIndex: 10 },
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         role: "Physical security",
         img: "assets/gallery/frame-0001-4.00s.jpg",
         pos: "center 45%",
-        desc: "The company profile describes uniformed security personnel and lists specialized roles including critical asset protection, mobile patrol, rapid armed response, access control, customer relations, close protection, crowd management, company social responsibility and security alert.",
+        desc: "Our uniformed security personnel support critical asset protection, mobile patrol, rapid armed response, access control, customer relations, close protection, crowd management and security alerts.",
         tags: ["Critical asset protection", "Mobile patrol", "Crowd management"]
       },
       {
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         role: "Specialist service",
         img: "assets/gallery/frame-0030-39.00s.jpg",
         pos: "center 52%",
-        desc: "Assets in transit security is listed as a service area in the company profile. Contact G Force Security to discuss the scope required.",
+        desc: "Assets in transit security is one of our service areas. Contact G Force Security to discuss the scope required.",
         tags: ["Assets in transit security"]
       },
       {
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       .replace("Every layer of protection, from one team.", "Security services for diverse needs.")
       .replace("Combined arms", "Our approach")
       .replace("Officers, dogs and technology. Deployed together.", "Security personnel and technical security.")
-      .replace("So nothing on your site goes unwatched.", "The company profile lists uniformed personnel and technical security services.")
+      .replace("So nothing on your site goes unwatched.", "Security teams and technology work together to provide reliable coverage.")
       .replace('alt="Tactical team viewed from below"', 'alt="Security personnel"')
       .replace("Route planning, escort vehicles and close protection officers for delegations, executives and events.", "We offer VIP protection tailored to your needs, with a professional team focused on your safety, privacy and peace of mind.")
       .replace("Every movement secured.", "Close protection and VIP protection.")
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       .replace("Overwatch", "Close protection")
       .replace("Protection officer on comms", "Security officer")
       .replace("Event comms", "VIP protection")
-      .replace("Tell us about your site. We will assess it and recommend the right mix of officers, K9 and technology.", "Tell us about your requirements. We can discuss the services listed in the company profile and confirm the appropriate scope.")
+      .replace("Tell us about your site. We will assess it and recommend the right mix of officers, K9 and technology.", "Tell us about your requirements. We can discuss suitable services and recommend an appropriate scope.")
       .replace("{{ cur.code }} / 04", "{{ cur.code }} / 05")
       .replace('hint-placeholder-count="4"', 'hint-placeholder-count="5"')
       .replace(">Equipped</span>", ">Scope</span>")
@@ -354,7 +354,7 @@ ${partnerObserverCleanup}`);
     <div style="max-width: 1280px; margin: 0 auto; padding: 80px clamp(16px, 5vw, 64px);">
       <h2 style="margin: 0 0 12px; color: var(--color-neutral-100); font-size: clamp(30px, 5vw, 52px); line-height: 1.08; font-weight: 500;">Our partners</h2>
       <p style="max-width: 700px; margin: 0 0 42px; color: var(--color-neutral-400); line-height: 1.7;">With caring guards and intelligent security solutions, G Force Security works to earn the trust of residential, commercial, government and industrial customers across Zambia.</p>
-      <div data-partner-rainfield="" aria-label="Partner logos from the company profile" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); align-items: center; justify-items: center; column-gap: clamp(14px, 3vw, 38px); row-gap: clamp(24px, 4vw, 48px);">
+      <div data-partner-rainfield="" aria-label="Partner logos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); align-items: center; justify-items: center; column-gap: clamp(14px, 3vw, 38px); row-gap: clamp(24px, 4vw, 48px);">
         ${editableSiteContent.partners.map(function (partner, index) {
           const logoPath = "assets/img/partners/logo-" + String(partner.logoIndex).padStart(2, "0") + ".png";
           const rainDelay = index * 350;
@@ -370,15 +370,9 @@ ${partnerObserverCleanup}`);
     const galleryMarkup = `
   <style>
     .gforce-gallery-grid { display: none; }
-    .gforce-gallery-collections-window { width: 100%; overflow: hidden; padding: 4px 4px 18px; }
-    .gforce-gallery-collections { display: flex; width: max-content; gap: 18px; }
-    .gforce-gallery-collections.is-looping { animation: gallery-collections-move-right 28s linear infinite; }
-    .gforce-gallery-collections-window:hover .gforce-gallery-collections,
-    .gforce-gallery-collections-window:focus-within .gforce-gallery-collections { animation-play-state: paused; }
-    @keyframes gallery-collections-move-right {
-      from { transform: translateX(var(--gallery-loop-offset)); }
-      to { transform: translateX(0); }
-    }
+    .gforce-gallery-collections-window { width: 100%; overflow: hidden; padding: 4px 4px 18px; touch-action: pan-y; cursor: grab; }
+    .gforce-gallery-collections-window.is-dragging { cursor: grabbing; user-select: none; }
+    .gforce-gallery-collections { display: flex; width: max-content; gap: 18px; will-change: transform; }
     .gforce-gallery-card { position: relative; display: block; width: 220px; flex: 0 0 220px; aspect-ratio: 9 / 16; padding: 0; overflow: hidden; border: 0; border-radius: 22px; background: #171717; color: #fff; text-align: left; cursor: pointer; isolation: isolate; box-shadow: 0 12px 30px rgba(0, 0, 0, .28); }
     .gforce-gallery-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.08) 25%, rgba(0,0,0,.82) 100%); }
     .gforce-gallery-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
@@ -418,11 +412,7 @@ ${partnerObserverCleanup}`);
       .gforce-story-overlay { padding: 0; }
       .gforce-story-viewer { width: 100%; height: 100%; max-height: 100%; border-radius: 0; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .gforce-gallery-collections.is-looping { animation: none; transform: none; }
-      .gforce-gallery-collections-window { overflow-x: auto; scrollbar-width: none; }
-      .gforce-gallery-collections-window::-webkit-scrollbar { display: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .gforce-gallery-collections { will-change: auto; } }
     .gforce-gallery-item { position: relative; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; background: #111; isolation: isolate; cursor: zoom-in; }
     .gforce-gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88); transition: transform 400ms ease, filter 400ms ease; z-index: -2; }
     .gforce-gallery-item::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(33, 13, 3, 0.96) 0%, rgba(33, 13, 3, 0.82) 31%, rgba(33, 13, 3, 0.22) 62%, transparent 100%); }
@@ -444,7 +434,7 @@ ${partnerObserverCleanup}`);
         </div>
         <span style="color: var(--color-neutral-500); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;">4 collections</span>
       </div>
-      <div class="gforce-gallery-collections-window">
+      <div class="gforce-gallery-collections-window" tabindex="0" aria-label="Gallery collections. Drag or use the arrow keys to browse.">
         <div class="gforce-gallery-collections" aria-label="Gallery collections"></div>
       </div>
       <div class="gforce-gallery-grid">
@@ -545,7 +535,7 @@ ${partnerObserverCleanup}`);
       <h2 style="margin: 0 0 12px; color: var(--color-neutral-100); font-size: clamp(34px, 5vw, 54px); line-height: 1.08; font-weight: 500;">Privacy Policy</h2>
       <p style="margin: 0 0 38px; color: var(--color-neutral-400); line-height: 1.7;">Last updated: 26 October 2026 · This notice describes personal data handled through this website, with reference to Zambia's Data Protection Act, 2021.</p>
       <div style="display: grid; gap: 28px; line-height: 1.8;">
-        <div><h3 style="margin: 0 0 8px; color: var(--color-neutral-100); font-size: 20px;">Who is responsible</h3><p style="margin: 0;">G Force Security Company Ltd (G Force, we, us) is responsible for personal data collected through this website. Our company profile lists our head office at Ibex Hill, Mosi Road, Plot 21/34, Lusaka, Zambia. For privacy questions or requests, contact <a href="mailto:gforcesecure11@gmail.com" style="color: var(--color-neutral-100);">gforcesecure11@gmail.com</a> or call <a href="tel:+260964554554" style="color: var(--color-neutral-100);">+260 964 554 554</a>.</p></div>
+        <div><h3 style="margin: 0 0 8px; color: var(--color-neutral-100); font-size: 20px;">Who is responsible</h3><p style="margin: 0;">G Force Security Company Ltd (G Force, we, us) is responsible for personal data collected through this website. Our head office is at Ibex Hill, Mosi Road, Plot 21/34, Lusaka, Zambia. For privacy questions or requests, contact <a href="mailto:gforcesecure11@gmail.com" style="color: var(--color-neutral-100);">gforcesecure11@gmail.com</a> or call <a href="tel:+260964554554" style="color: var(--color-neutral-100);">+260 964 554 554</a>.</p></div>
         <div><h3 style="margin: 0 0 8px; color: var(--color-neutral-100); font-size: 20px;">Information we collect</h3><p style="margin: 0;">If you use the enquiry form, we receive the information you choose to provide, such as your name, company, email address, phone number and message. Please do not include sensitive personal data unless it is necessary and we have specifically asked you to provide it. The website's hosting and security services may also process basic technical information, such as an IP address, browser details and the time and page requested, to deliver and protect the site.</p></div>
         <div><h3 style="margin: 0 0 8px; color: var(--color-neutral-100); font-size: 20px;">Why and on what basis we use it</h3><p style="margin: 0;">We use enquiry details to respond to you, understand a requested service and take steps you ask us to take before any agreement. Where relevant, we may also process information to meet legal obligations or for another lawful basis permitted by the Act. We collect information that is relevant to these purposes and do not use it for an unrelated purpose without a lawful basis.</p></div>
         <div><h3 style="margin: 0 0 8px; color: var(--color-neutral-100); font-size: 20px;">How an enquiry is delivered</h3><p style="margin: 0;">The enquiry form sends your submission to this website's contact endpoint. When the site operator configures a form-delivery endpoint (documented for Formspree), the endpoint forwards the submission to that service so G Force can receive it. If delivery is unavailable or not configured, your email application may open with the enquiry prepared for gforcesecure11@gmail.com; it is sent only if you choose to send it. Your email provider's own privacy terms then apply.</p></div>
@@ -932,7 +922,7 @@ ${partnerObserverCleanup}`);
     const vipImageFrame = doc.createElement('div');
     vipImageFrame.style.cssText = 'position:relative;width:min(100%,480px);aspect-ratio:16/10;align-self:center;justify-self:center;overflow:hidden;border-radius:20px;background:#111;';
     const vipImage = doc.createElement('img');
-    vipImage.src = 'assets/gallery/VIPprotection1.jpeg';
+    vipImage.src = 'assets/gallery/VIPprotection.jpg';
     vipImage.alt = 'VIP protection in action';
     vipImage.loading = 'lazy';
     vipImage.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;';
@@ -956,7 +946,9 @@ ${partnerObserverCleanup}`);
     }
     const vipImagePaths = [
       'assets/gallery/VIPprotection1.jpeg',
+      'assets/gallery/VIPprotection.jpg',
       'assets/gallery/vip1.jpg',
+      'assets/gallery/vip2.jpg',
       'assets/gallery/VIP3.jpg',
       'assets/gallery/VIP4.jpg',
       'assets/gallery/vip6.jpg',
@@ -991,11 +983,12 @@ ${partnerObserverCleanup}`);
       { title: 'Arrivals & Procession', start: 0, end: 12 },
       { title: 'Graduation Ceremony', start: 12, end: 40 },
       { title: 'Event Grounds', start: 40, end: 48 },
-      { title: 'VIP', start: 48, end: 58, cover: 'assets/gallery/VIPprotection1.jpeg' }
+      { title: 'VIP', start: 48, end: 60, cover: 'assets/gallery/VIPprotection1.jpeg' }
     ];
     const galleryItems = Array.from(document.querySelectorAll('.gforce-gallery-item'));
     const galleryCollections = document.querySelector('.gforce-gallery-collections');
-    if (galleryItems.length !== 48 + vipImagePaths.length || !galleryCollections) {
+    const galleryCollectionsWindow = document.querySelector('.gforce-gallery-collections-window');
+    if (galleryItems.length !== 48 + vipImagePaths.length || !galleryCollections || !galleryCollectionsWindow) {
       throw new Error('Could not initialize the gallery collections.');
     }
     galleryGroups.forEach((group, groupIndex) => {
@@ -1032,17 +1025,87 @@ ${partnerObserverCleanup}`);
         galleryCollections.appendChild(clone);
       });
     }
+    let galleryLoopDistance = 0;
+    let galleryOffset = 0;
+    let galleryLastFrameTime = 0;
+    let galleryDragPointer = null;
+    let galleryDragStartX = 0;
+    let galleryDragLastX = 0;
+    let galleryDragMoved = false;
+    let suppressGalleryClick = false;
+    const normalizeGalleryOffset = () => {
+      if (galleryLoopDistance <= 0) return;
+      galleryOffset = ((galleryOffset % galleryLoopDistance) + galleryLoopDistance) % galleryLoopDistance - galleryLoopDistance;
+    };
     const updateGalleryLoopDistance = () => {
       const firstRepeatedCard = galleryCollections.children[galleryGroups.length];
       if (!firstRepeatedCard) {
         throw new Error('Could not measure the gallery collection loop.');
       }
-      const distance = firstRepeatedCard.offsetLeft - galleryCollections.firstElementChild.offsetLeft;
-      galleryCollections.style.setProperty('--gallery-loop-offset', '-' + distance + 'px');
-      galleryCollections.classList.add('is-looping');
+      const nextDistance = firstRepeatedCard.offsetLeft - galleryCollections.firstElementChild.offsetLeft;
+      if (nextDistance <= 0) {
+        throw new Error('Gallery collection loop distance must be positive.');
+      }
+      galleryLoopDistance = nextDistance;
+      normalizeGalleryOffset();
     };
     updateGalleryLoopDistance();
     window.addEventListener('resize', updateGalleryLoopDistance);
+    galleryCollectionsWindow.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      galleryDragPointer = event.pointerId;
+      galleryDragStartX = event.clientX;
+      galleryDragLastX = event.clientX;
+      galleryDragMoved = false;
+      galleryCollectionsWindow.classList.add('is-dragging');
+    });
+    galleryCollectionsWindow.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== galleryDragPointer) return;
+      const delta = event.clientX - galleryDragLastX;
+      if (Math.abs(event.clientX - galleryDragStartX) > 5 && !galleryDragMoved) {
+        galleryDragMoved = true;
+        galleryCollectionsWindow.setPointerCapture(event.pointerId);
+      }
+      galleryDragLastX = event.clientX;
+      galleryOffset += delta;
+      normalizeGalleryOffset();
+    });
+    const finishGalleryDrag = (event) => {
+      if (event.pointerId !== galleryDragPointer) return;
+      if (galleryDragMoved) {
+        suppressGalleryClick = true;
+        window.setTimeout(() => { suppressGalleryClick = false; }, 0);
+      }
+      galleryDragPointer = null;
+      galleryCollectionsWindow.classList.remove('is-dragging');
+      if (galleryCollectionsWindow.hasPointerCapture(event.pointerId)) {
+        galleryCollectionsWindow.releasePointerCapture(event.pointerId);
+      }
+    };
+    galleryCollectionsWindow.addEventListener('pointerup', finishGalleryDrag);
+    galleryCollectionsWindow.addEventListener('pointercancel', finishGalleryDrag);
+    galleryCollectionsWindow.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      galleryOffset += event.key === 'ArrowRight' ? -galleryGroups.length * 238 : galleryGroups.length * 238;
+      normalizeGalleryOffset();
+    });
+    galleryCollections.addEventListener('click', (event) => {
+      if (suppressGalleryClick && event.target instanceof Element && event.target.closest('.gforce-gallery-card')) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+    const animateGalleryCollections = (timestamp) => {
+      if (galleryLastFrameTime) {
+        galleryOffset += Math.min(timestamp - galleryLastFrameTime, 50) * 0.035;
+        normalizeGalleryOffset();
+      }
+      galleryCollections.style.transform = 'translate3d(' + galleryOffset + 'px, 0, 0)';
+      galleryLastFrameTime = timestamp;
+      window.requestAnimationFrame(animateGalleryCollections);
+    };
+    window.requestAnimationFrame(animateGalleryCollections);
 
     const storyOverlay = document.createElement('div');
     storyOverlay.className = 'gforce-story-overlay';
