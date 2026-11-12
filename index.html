@@ -964,7 +964,7 @@ ${partnerObserverCleanup}`);
 
     const resourceScript = '<script>window.__resources = ' +
       JSON.stringify(resourceMap).replace(/<\//g, '<\\/') +
-      ';</' + 'script>';
+      ';</' + 'script><style>html,body{background:#05080f}x-dc{display:none!important}</style>';
     // Inject after <head> so the DOCTYPE stays first; prepending the script
     // would push the parser into quirks mode. DOMParser always emits a <head>
     // (synthesizing one if the source HTML omitted it) but may carry
@@ -1098,9 +1098,6 @@ ${partnerObserverCleanup}`);
     }
     galleryCollections.classList.add('is-looping');
     const getGalleryAnimation = (track) => track.getAnimations().find((animation) => animation.effect && animation.effect.target === track);
-    if (!getGalleryAnimation(galleryCollections)) {
-      throw new Error('Could not start the gallery collection animation.');
-    }
     let galleryDragPointer = null;
     let galleryDragWindow = null;
     let galleryDragTrack = null;
