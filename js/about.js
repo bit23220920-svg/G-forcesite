@@ -107,11 +107,13 @@ window.setTimeout(function initializeAbout() {
     delete carousel.dataset.touchStart;
   });
 
-  visual.addEventListener("pointerenter", function () {
+  visual.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "touch") return;
     pointerInside = true;
     syncAutoplay();
   });
-  visual.addEventListener("pointerleave", function () {
+  visual.addEventListener("pointerleave", function (event) {
+    if (event.pointerType === "touch") return;
     pointerInside = false;
     syncAutoplay();
   });
