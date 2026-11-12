@@ -171,6 +171,46 @@ document.addEventListener('DOMContentLoaded', async function() {
     const serviceLifecycleMarker = "componentDidUpdate(prevProps, prevState) {\n    if (prevState.menuOpen";
     if (!template.includes(serviceLifecycleMarker)) throw new Error('Could not find service lifecycle update handler.');
     template = template.replace(serviceLifecycleMarker, "componentDidUpdate(prevProps, prevState) {\n    prevState = prevState || {};\n    if (prevState.menuOpen");
+    const menuOverflowMarker = "      document.body.style.overflow = this.state.menuOpen ? 'hidden' : '';";
+    if (!template.includes(menuOverflowMarker)) throw new Error('Could not find the mobile menu scroll lock.');
+    template = template.replace(menuOverflowMarker, `      if (this.state.menuOpen) {
+        this.menuScrollY = window.scrollY;
+        this.menuBodyStyles = {
+          position: document.body.style.position,
+          top: document.body.style.top,
+          width: document.body.style.width,
+          overflow: document.body.style.overflow
+        };
+        document.body.style.position = 'fixed';
+        document.body.style.top = '-' + this.menuScrollY + 'px';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+      } else if (this.menuBodyStyles) {
+        document.body.style.position = this.menuBodyStyles.position;
+        document.body.style.top = this.menuBodyStyles.top;
+        document.body.style.width = this.menuBodyStyles.width;
+        document.body.style.overflow = this.menuBodyStyles.overflow;
+        this.menuBodyStyles = null;
+        window.scrollTo(0, this.menuScrollY);
+      }`);
+    const mobileMenuStyleMarker = 'style="position: fixed; inset: 0; z-index: 30; background: black; padding: 120px 20px 32px; display: flex; flex-direction: column; gap: 0; overflow-y: auto;"';
+    if (!template.includes(mobileMenuStyleMarker)) throw new Error('Could not find the mobile menu overlay.');
+    template = template.replace(mobileMenuStyleMarker, 'style="position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 30; background: black; padding: max(120px, env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;"');
+    const menuUnmountMarker = "    document.body.style.overflow = '';\n  }\n\n  mailFallback";
+    if (!template.includes(menuUnmountMarker)) throw new Error('Could not find mobile menu cleanup.');
+    template = template.replace(menuUnmountMarker, `    if (this.menuBodyStyles) {
+      document.body.style.position = this.menuBodyStyles.position;
+      document.body.style.top = this.menuBodyStyles.top;
+      document.body.style.width = this.menuBodyStyles.width;
+      document.body.style.overflow = this.menuBodyStyles.overflow;
+      this.menuBodyStyles = null;
+      window.scrollTo(0, this.menuScrollY);
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+
+  mailFallback`);
     const serviceImageMarker = '<img ref="{{ imgRef }}" src="{{ cur.img }}" alt="{{ cur.title }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: {{ imgFilter }};">';
     if (!template.includes(serviceImageMarker)) throw new Error('Could not find the Services image panel.');
     template = template.replace(serviceImageMarker, serviceImageMarker + `
