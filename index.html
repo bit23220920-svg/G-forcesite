@@ -26,10 +26,32 @@
     
 document.addEventListener('DOMContentLoaded', async function() {
   const loading = document.getElementById('__bundler_loading');
-  function setStatus(msg) { if (loading) loading.textContent = msg; }
+  function setStatus(msg) {
+    if (loading && loading.isConnected) {
+      loading.textContent = msg;
+      return;
+    }
+    if (!/^Error\b/.test(msg)) return;
+    const root = document.body || document.documentElement;
+    let error = document.getElementById('__bundler_err');
+    if (!error && root) {
+      error = document.createElement('div');
+      error.id = '__bundler_err';
+      error.setAttribute('role', 'alert');
+      error.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;padding:12px 16px;background:#2a1215;color:#ff8a80;font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;border:1px solid #5c2b2e;border-radius:8px;z-index:2147483647';
+      root.appendChild(error);
+    }
+    if (error) error.textContent = msg;
+  }
 
   const FONT_MIME = /^(font[/]|application[/](x-)?font-|application[/]vnd\.ms-fontobject)/i;
   const MIME_TOKEN = /^[\w.+-]+[/][\w.+-]+$/;
+  const COMPRESSED_ASSET_FALLBACKS = {
+    'e9efc828-db8f-45da-8b64-9eb3c539314f': 'assets/runtime/e9efc828-db8f-45da-8b64-9eb3c539314f.svg',
+    'ebc4c20b-e2a9-4ee9-9e0a-6343686573e9': 'assets/runtime/ebc4c20b-e2a9-4ee9-9e0a-6343686573e9.js',
+    '11bf687f-fc5e-46e0-99c0-eb17e34b1799': 'assets/runtime/11bf687f-fc5e-46e0-99c0-eb17e34b1799.js',
+    '9bef087a-8b6a-4b8a-bbe6-fc68265f4302': 'assets/runtime/9bef087a-8b6a-4b8a-bbe6-fc68265f4302.js'
+  };
   function toBase64(bytes) {
     let bin = '';
     for (let i = 0; i < bytes.length; i += 0x8000) {
@@ -889,7 +911,11 @@ ${partnerObserverCleanup}`);
             let offset = 0;
             for (const chunk of chunks) { finalBytes.set(chunk, offset); offset += chunk.length; }
           } else {
-            console.warn('DecompressionStream not available, asset ' + uuid + ' may not render');
+            const fallbackPath = COMPRESSED_ASSET_FALLBACKS[uuid];
+            if (!fallbackPath) throw new Error('No decompression fallback is available.');
+            const response = await fetch(new URL(fallbackPath, document.baseURI));
+            if (!response.ok) throw new Error('Could not load the compatibility asset (' + response.status + ').');
+            finalBytes = new Uint8Array(await response.arrayBuffer());
           }
         }
 
@@ -908,9 +934,7 @@ ${partnerObserverCleanup}`);
         }
       } catch (err) {
         console.error('Failed to decode asset ' + uuid + ':', err);
-        const blob = new Blob([], { type: entry.mime });
-        blobUrls[uuid] = URL.createObjectURL(blob);
-        resourceBlobs[blobUrls[uuid]] = blob;
+        throw new Error('Failed to decode asset ' + uuid + ': ' + (err && err.message ? err.message : String(err)));
       }
     }));
 
