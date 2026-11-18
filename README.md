@@ -7,13 +7,14 @@ A student coursework project: a static website for **G Force Security**, a ficti
 ## Stack
 
 - Plain HTML, CSS, vanilla JavaScript. No build step, no runtime server, no database.
-- Contact form handled by a [Cloudflare Pages Function](https://developers.cloudflare.com/pages/functions/) (`/functions/contact.js`), which forwards submissions to the configured `FORMSPREE_ENDPOINT`. If the endpoint is unavailable or not configured, the function returns an error so the browser falls back to a `mailto:` link (addressed to `gforcesecure11@gmail.com`). The Privacy Policy and Terms of Service are separate pages linked from the homepage footer. The policy references Zambia's Data Protection Act, 2021; before public use, verify the actual hosting, form-delivery and map-provider data locations and have the policies reviewed for the company's operations.
+- Contact form handled by a [Cloudflare Pages Function](https://developers.cloudflare.com/pages/functions/) (`/functions/contact.js`), which forwards submissions to the configured `FORMSPREE_ENDPOINT`. If the endpoint is unavailable or not configured, the function returns an error so the browser falls back to a `mailto:` link (addressed to `info@gforce.africa`). The Privacy Policy and Terms of Service are separate pages linked from the homepage footer. The policy references Zambia's Data Protection Act, 2021; before public use, verify the actual hosting, form-delivery and map-provider data locations and have the policies reviewed for the company's operations.
 - The page intentionally includes a visible "student concept, not affiliated with any real company" banner and a `noindex, nofollow` robots meta tag.
 
 ## Project structure
 
 ```
-├── index.html            # Single-page site — the "Modernist" v2 design, exported to clean static HTML
+├── index.html            # Homepage — the "Modernist" v2 design, exported to clean static HTML
+├── services.html         # Dedicated security services page
 ├── _ds/                  # "Modernist" design-system tokens + component CSS used by index.html
 ├── "G Force Security v2.dc.html"   # Design-tool source for the v2 layout (not deployed as homepage)
 ├── "G Force Security.dc.html"      # Earlier design-tool source version
@@ -32,9 +33,9 @@ A student coursework project: a static website for **G Force Security**, a ficti
 
 > The `.dc.html`, `support.js`, `image-slot.js` and `uploads/` files are artifacts of the design tool the v2 layout was created in. `index.html` is a hand-exported, self-contained static version and does not depend on them.
 
-### Editing About and partner content
+### Editing About, partner and service content
 
-The About section copy and Partners logo list are defined in the clearly labeled `editableSiteContent` object near the start of the inline script in `index.html`. The company profile identifies the displayed organizations in its client list; the Partners section uses logos only and does not assert a formal partnership or endorsement. Partner names are deduplicated case-insensitively when the page is rendered. White-background logo crops used by the section are in `assets/img/partners/`; tap or focus a logo to reveal its name. The logos rain into view when the section is scrolled into view; the animation respects reduced-motion preferences. The History and Purpose card images are `assets/img/gf6.jpg` and `assets/img/gf7.jpg`; `assets/img/g.f1.jpg` is used in the VIP gallery and Request briefing section. The Services section is already part of the homepage.
+The About section copy and Partners logo list are defined in the clearly labeled `editableSiteContent` object near the start of the inline script in `index.html`. The company profile identifies the displayed organizations in its client list; the Partners section uses logos only and does not assert a formal partnership or endorsement. Partner names are deduplicated case-insensitively when the page is rendered. White-background logo crops used by the section are in `assets/img/partners/`; tap or focus a logo to reveal its name. The logos rain into view when the section is scrolled into view; the animation respects reduced-motion preferences. The History and Purpose card images are `assets/img/gf6.jpg` and `assets/img/gf7.jpg`; `assets/img/g.f1.jpg` is used in the VIP gallery and Request briefing section. The service catalog is on `services.html`; the homepage navigation and services call-to-action link to that page.
 
 ## Run locally
 

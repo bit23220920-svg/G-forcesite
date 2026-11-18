@@ -635,3 +635,100 @@
     transform: none;
   }
 }
+
+footer > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.25fr) !important;
+  column-gap: 36px !important;
+  row-gap: 28px !important;
+}
+
+footer > div > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+footer > div > nav[aria-label="Legal"] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+footer > div > span:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+footer > div > span:nth-of-type(2) {
+  display: flex !important;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0 !important;
+  line-height: 1.6;
+}
+
+footer > div > span:nth-of-type(2)::before {
+  content: "Contact";
+  color: var(--color-neutral-100);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+footer > div > span:nth-of-type(2) > a,
+footer > div > span:nth-of-type(2) > span {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 700px) and (max-width: 959px) {
+  footer > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 32px !important;
+  }
+
+  footer > div > nav[aria-label="Legal"] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  footer > div > span:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  footer > div > span:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 699px) {
+  footer > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 24px !important;
+  }
+
+  footer > div > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  footer > div > div:first-child {
+    max-width: 100% !important;
+  }
+}
+
+nav a[href="#top"] > img[alt="G Force shield"] {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50%;
+}
+
+footer > div > div:first-child img {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 50%;
+}
