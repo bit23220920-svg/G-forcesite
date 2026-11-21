@@ -652,7 +652,7 @@ ${partnerObserverCleanup}`);
     insertBefore('</body>', '<script src="js/about.js"></scr' + 'ipt>');
     insertBefore('<section id="contact"', partnersMarkup);
     insertBefore('<section id="partners"', partnerRainStyles);
-    insertBefore('</main>', galleryMarkup);
+    insertBefore('<section id="contact"', galleryMarkup);
     const briefingImageMarker = 'src="c03e1bac-ed06-4574-aacf-b20470dfa00e"';
     if (!template.includes(briefingImageMarker)) throw new Error('Could not find the Request briefing image.');
     template = template

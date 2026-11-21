@@ -582,9 +582,11 @@
     grid-column: 1;
     grid-row: auto;
     width: 100%;
+    height: auto;
     min-height: 0;
     margin-left: 0;
-    aspect-ratio: 1.55 / 1;
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 }
 

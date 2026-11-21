@@ -31,12 +31,17 @@
     .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; text-transform: uppercase; }
     .brand-logo { width: 52px; height: 52px; display: block; border-radius: 50%; object-fit: cover; }
+    .brand-name { color: #fff; font-size: 15px; font-weight: 850; letter-spacing: 0.1em; white-space: nowrap; }
     .header-links { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); }
     .header-links a { display: flex; align-items: baseline; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
     .header-links a:not(.contact-link) { color: #fff; }
     .header-link-number { color: var(--accent); font-size: 9px; }
     .header-links .contact-link { padding: 10px 14px; color: #fff; background: var(--accent); border-radius: 999px; }
     .header-links .contact-link .header-link-number { color: rgba(255, 255, 255, 0.78); }
+    .menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 50%; color: #fff; background: rgba(0, 0, 0, 0.16); cursor: pointer; }
+    .menu-toggle span { width: 20px; height: 2px; display: block; margin: 4px auto; background: currentColor; transition: transform 180ms ease, opacity 180ms ease; }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
     main { padding-bottom: 72px; }
     .hero { min-height: clamp(480px, 70vh, 760px); padding: clamp(72px, 12vw, 144px) clamp(20px, 8vw, 120px); display: flex; align-items: center; color: #fff; }
     .hero-content { width: min(100%, 900px); opacity: 0; transform: translateY(18px); animation: hero-fade-in 900ms cubic-bezier(0.23, 1, 0.32, 1) 140ms forwards; }
@@ -97,16 +102,23 @@
     @media (max-width: 700px) {
       .container { width: min(100% - 32px, 560px); }
       :root { --header-height: 69px; }
-      .header-inner { min-height: 80px; gap: 12px; }
-      .header-links { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
-      .header-links a { justify-content: flex-end; gap: 4px; font-size: 9px; letter-spacing: 0.04em; }
-      .header-link-number { font-size: 8px; }
-      .header-links .contact-link { padding: 6px 8px; }
+      .header-inner { position: relative; min-height: 72px; gap: 12px; }
+      .brand { gap: 9px; }
+      .brand-logo { width: 46px; height: 46px; }
+      .brand-name { font-size: 13px; }
+      .menu-toggle { display: block; flex: 0 0 auto; }
+      .header-links { position: absolute; top: calc(100% - 1px); right: 0; left: 0; display: none; padding: 16px; background: #f1f2f3; border: 1px solid var(--line); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14); }
+      .header-links.is-open { display: grid; grid-template-columns: 1fr; gap: 4px; }
+      .header-links a { justify-content: flex-start; padding: 12px 10px; color: var(--text) !important; font-size: 11px; letter-spacing: 0.08em; }
+      .header-link-number { font-size: 9px; }
+      .header-links .contact-link { padding: 12px 10px; }
       .service-grid { grid-template-columns: 1fr; }
       .guarding-card,
       .training-card,
       .technical-card,
       .transit-card { grid-column: auto; grid-template-columns: 1fr; }
+      .guarding-card .service-image { grid-row: 1; }
+      .guarding-card .service-copy { grid-row: 2; }
       .technical-card .service-copy,
       .technical-card .service-image { grid-column: auto; grid-row: auto; }
       .guarding-card .service-image,
@@ -121,8 +133,7 @@
       .contact-cta { margin-top: 40px; }
     }
     @media (max-width: 480px) {
-      .header-inner { min-height: 92px; }
-      .header-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+      .header-inner { min-height: 72px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -137,8 +148,12 @@
       <div class="container header-inner">
         <a class="brand" href="index.html" aria-label="G Force Security home">
           <img class="brand-logo" src="assets/img/gforce-logo.jpg" alt="G Force Security">
+          <span class="brand-name">G-Force</span>
         </a>
-        <nav class="header-links" aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="header-links" id="main-navigation" aria-label="Main navigation">
           <a href="index.html#about"><span class="header-link-number">00</span><span>About</span></a>
           <a href="index.html#gallery"><span class="header-link-number">05</span><span>Gallery</span></a>
           <a href="services.html" aria-current="page"><span class="header-link-number">01</span><span>Services</span></a>
@@ -234,6 +249,31 @@
     </footer>
   </div>
   <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNavigation = document.querySelector('#main-navigation');
+    if (menuToggle && mainNavigation) {
+      menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+        mainNavigation.classList.toggle('is-open', !isExpanded);
+      });
+      mainNavigation.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation menu');
+          mainNavigation.classList.remove('is-open');
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation menu');
+          mainNavigation.classList.remove('is-open');
+          menuToggle.focus();
+        }
+      });
+    }
     const serviceVisuals = document.querySelectorAll('.service-visual');
     if (serviceVisuals.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       const serviceVisualObserver = new IntersectionObserver((entries) => {
