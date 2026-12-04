@@ -145,17 +145,17 @@ window.setTimeout(function initializeAbout() {
     var suffix = element.getAttribute("data-count-suffix") || "";
     if (!Number.isFinite(target)) throw new Error("About statistic target must be numeric.");
     if (reduceMotion.matches) {
-      element.textContent = String(target) + suffix;
+      element.textContent = target.toLocaleString("en-US") + suffix;
       return;
     }
 
-    var duration = 1200;
+    var duration = 600;
     var startedAt = 0;
     function tick(timestamp) {
       if (!startedAt) startedAt = timestamp;
       var progress = Math.min((timestamp - startedAt) / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = String(Math.round(target * eased)) + suffix;
+      element.textContent = Math.round(target * eased).toLocaleString("en-US") + suffix;
       if (progress < 1) window.requestAnimationFrame(tick);
     }
     window.requestAnimationFrame(tick);
@@ -186,7 +186,8 @@ window.setTimeout(function initializeAbout() {
     });
   } else {
     counters.forEach(function (counter) {
-      counter.textContent = counter.getAttribute("data-count-target") + (counter.getAttribute("data-count-suffix") || "");
+      counter.textContent = Number(counter.getAttribute("data-count-target")).toLocaleString("en-US") +
+        (counter.getAttribute("data-count-suffix") || "");
     });
   }
 

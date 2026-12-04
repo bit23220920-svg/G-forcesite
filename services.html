@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore G Force Security services, including guarding, security training, technical security, assets in transit security and consultancy.">
+  <meta name="description" content="Explore G Force Security services, including guarding, mobile patrol, crowd management, rapid response, corporate security, training, technical security, assets in transit security and consultancy.">
   <title>Our Services | G Force Security</title>
+  <link rel="stylesheet" href="css/whatsapp.css">
   <style>
     :root {
       color-scheme: light;
@@ -54,7 +55,11 @@
     .service-image { position: relative; height: clamp(190px, 25vw, 290px); overflow: hidden; background: #1b1c1e; }
     .service-image::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.65)); content: ""; }
     .service-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 450ms ease; }
-    .service-card:hover .service-image img { transform: scale(1.035); }
+    .service-card:hover .service-image img { transform: translateY(-8px) scale(1.035); }
+    .service-slideshow .service-slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.025); transition: opacity 900ms ease, transform 6s linear; }
+    .service-slideshow .service-slide.is-active { z-index: 1; opacity: 1; transform: scale(1); }
+    .service-card:hover .service-slideshow img { transform: none; }
+    .service-slide-caption { position: absolute; z-index: 2; right: 18px; bottom: 14px; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8); }
     .service-number { position: absolute; z-index: 1; bottom: 14px; left: 18px; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
     .service-copy { padding: 24px; }
     .service-role { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -85,20 +90,29 @@
       68% { opacity: 1; transform: translate(0, -12px); }
       100% { opacity: 1; transform: translate(0, 0); }
     }
-    .guarding-card:hover .service-image img,
-    .training-card:hover .service-image img,
-    .technical-card:hover .service-image img,
-    .transit-card:hover .service-image img { transform: translateY(-8px) scale(1.035); }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
     .tags li { padding: 6px 9px; border: 1px solid var(--line); color: #41464c; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
     .service-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
     .service-card:last-child .service-copy { grid-column: 1; grid-row: 1; }
     .service-card:last-child .service-image { height: 100%; min-height: 240px; border-radius: 18px; grid-column: 2; grid-row: 1; }
+    .service-grid > .service-card { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+    .service-grid > .service-card .service-copy { grid-column: 1; grid-row: 1; padding: clamp(24px, 4vw, 48px); align-self: center; }
+    .service-grid > .service-card .service-image { grid-column: 2; grid-row: 1; height: auto; min-height: 0; max-height: 360px; aspect-ratio: 4 / 3; align-self: center; border-radius: 18px; }
+    .service-grid > .service-card:nth-child(even) .service-copy { grid-column: 2; }
+    .service-grid > .service-card:nth-child(even) .service-image { grid-column: 1; }
     .contact-cta { margin-top: 64px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; background: #e2e4e6; border: 1px solid var(--line); }
     .contact-cta h2 { font-size: clamp(28px, 4vw, 42px); }
     .contact-cta p { max-width: 580px; margin: 10px 0 0; color: var(--muted); }
     .cta-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; color: #fff; background: var(--accent); border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
-    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer { padding: 36px 0; border-top: 1px solid var(--line); color: var(--muted); background: var(--bg); font-size: 12px; }
+    .footer-grid { display: grid; grid-template-columns: minmax(220px, 1.3fr) repeat(3, minmax(140px, 1fr)); gap: 28px 36px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; }
+    .footer-brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .footer-copyright { max-width: 290px; margin: 14px 0 0; line-height: 1.7; }
+    .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .footer-heading { margin: 0 0 3px; color: var(--text); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .footer-column a { color: var(--muted); text-decoration: none; }
+    .footer-column a:hover { color: var(--accent); }
     @media (max-width: 700px) {
       .container { width: min(100% - 32px, 560px); }
       :root { --header-height: 69px; }
@@ -112,6 +126,7 @@
       .header-links a { justify-content: flex-start; padding: 12px 10px; color: var(--text) !important; font-size: 11px; letter-spacing: 0.08em; }
       .header-link-number { font-size: 9px; }
       .header-links .contact-link { padding: 12px 10px; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
       .service-grid { grid-template-columns: 1fr; }
       .guarding-card,
       .training-card,
@@ -130,15 +145,21 @@
       .service-card:last-child .service-copy { grid-column: auto; grid-row: auto; }
       .service-card:last-child .service-image { height: 220px; min-height: 0; }
       .service-copy { padding: 20px; }
+      .service-grid > .service-card { grid-column: auto; grid-template-columns: 1fr; }
+      .service-grid > .service-card .service-image { grid-column: 1; grid-row: 1; height: auto; min-height: 0; max-height: 280px; aspect-ratio: 4 / 3; }
+      .service-grid > .service-card .service-copy { grid-column: 1; grid-row: 2; padding: 20px; }
+      .service-grid > .service-card:nth-child(even) .service-copy { grid-column: 1; grid-row: 2; }
       .contact-cta { margin-top: 40px; }
     }
     @media (max-width: 480px) {
-      .header-inner { min-height: 72px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-copyright { max-width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
       .hero-content { opacity: 1; transform: none; animation: none; }
+      .service-slideshow .service-slide { transition: none; }
     }
   </style>
 </head>
@@ -177,19 +198,68 @@
       <section class="service-grid" aria-label="Our security services">
       <article class="service-card guarding-card">
         <div class="service-copy">
-          <p class="service-role">Physical security</p>
-          <h2>Guarding</h2>
-          <p class="service-description">Uniformed security personnel support critical asset protection, mobile patrol, rapid armed response, access control, customer relations, close protection, crowd management and security alerts.</p>
+          <p class="service-role">On-site protection</p>
+          <h2>Physical guarding</h2>
+          <p class="service-description">Choose armed or unarmed guarding to suit your site, risk assessment and operating requirements. Our uniformed teams support a secure, professional presence at your premises.</p>
           <ul class="feature-details">
-            <li><strong>Critical asset protection</strong><span>We help safeguard important property, equipment and facilities with an attentive on-site security presence.</span></li>
-            <li><strong>Mobile patrol</strong><span>Patrols check locations and perimeters, adding visible coverage beyond a fixed post.</span></li>
-            <li><strong>Crowd management</strong><span>Security teams help guide movement and keep access orderly at busy sites and events.</span></li>
+            <li><strong>Armed guarding</strong><span>Where appropriate and legally authorized, trained personnel provide an armed security presence based on the site risk assessment and agreed security plan.</span></li>
+            <li><strong>Unarmed guarding</strong><span>Professional guards provide access control, visitor assistance, patrol rounds and incident reporting without firearms.</span></li>
           </ul>
         </div>
-        <div class="service-image service-visual"><img src="assets/gallery/frame-0025-32.00s.jpg" alt="G Force security officer on duty" loading="lazy"><span class="service-number">01 / 05</span></div>
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Physical guarding examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false"><img src="assets/gallery/frame-0025-32.00s.jpg" alt="G Force uniformed security officer on duty" loading="lazy"><span class="service-slide-caption">Unarmed guarding</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true"><img src="assets/gallery/armedguard.jpeg" alt="Armed G Force security guard beside a vehicle" loading="lazy"><span class="service-slide-caption">Armed guarding</span></div>
+          <span class="service-number">01 / 11</span>
+        </div>
+      </article>
+      <article class="service-card mobile-patrol-card">
+        <div class="service-image service-visual">
+          <img src="assets/gallery/patrol.jpeg" alt="G Force mobile patrol vehicle" loading="lazy">
+          <span class="service-number">02 / 11</span>
+        </div>
+        <div class="service-copy">
+          <p class="service-role">Residential and site patrols</p>
+          <h2>Mobile patrol</h2>
+          <p class="service-description">Scheduled and responsive patrols provide a visible security presence for residential estates, neighbourhoods and other sites, checking perimeters and responding to reported concerns.</p>
+          <ul class="feature-details">
+            <li><strong>Estate and neighbourhood patrols</strong><span>Routine coverage for shared roads, entrances and common areas in residential communities.</span></li>
+            <li><strong>Perimeter and site checks</strong><span>Patrol teams check boundaries, access points and other agreed security-sensitive areas.</span></li>
+            <li><strong>Responsive coverage</strong><span>Mobile units can attend reported concerns and provide updates to designated contacts.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-image service-visual"><img src="assets/img/crowd control.jpeg" alt="G Force Security team providing crowd control" loading="lazy"><span class="service-number">03 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Event and venue security</p>
+          <h2>Crowd management</h2>
+          <p class="service-description">Our trained teams help manage crowd flow, guide movement, control queues and maintain orderly access at events, venues and busy sites.</p>
+          <ul class="feature-details">
+            <li><strong>Crowd flow</strong><span>Positioned personnel help direct people safely and reduce congestion.</span></li>
+            <li><strong>Queue and access control</strong><span>Support orderly entry, screening and movement across controlled areas.</span></li>
+            <li><strong>Incident support</strong><span>Teams identify and escalate concerns while maintaining a calm environment.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-image service-visual"><img src="assets/img/rapidresponse.jpeg" alt="G Force rapid response security personnel" loading="lazy"><span class="service-number">04 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Incident response</p>
+          <h2>Rapid response</h2>
+          <p class="service-description">A rapid response service provides a prompt security presence when an alarm, incident or urgent concern is reported. Responders assess the situation, coordinate with the site contact and support appropriate next steps, including contacting emergency services when needed.</p>
+          <ul class="feature-details">
+            <li><strong>Alarm response</strong><span>Respond promptly to reported alarms and alert notifications at covered sites.</span></li>
+            <li><strong>Incident assessment</strong><span>Check the reported concern and communicate relevant updates to the designated contact.</span></li>
+            <li><strong>On-site coordination</strong><span>Support appropriate follow-up and contact emergency services where the situation requires it.</span></li>
+          </ul>
+        </div>
       </article>
       <article class="service-card training-card">
-        <div class="service-image service-visual"><img src="assets/Servicesimages/intensive.png" alt="Security officer taking part in intensive training" loading="lazy"><span class="service-number">02 / 05</span></div>
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Security training examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false"><img src="assets/Servicesimages/intensive.png" alt="Security officer taking part in intensive training" loading="lazy"><span class="service-slide-caption">Training centre</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true"><img src="assets/gallery/training.jpeg" alt="G Force security personnel taking part in practical training" loading="lazy"><span class="service-slide-caption">Practical training</span></div>
+          <span class="service-number">05 / 11</span>
+        </div>
         <div class="service-copy">
           <p class="service-role">Training centre</p>
           <h2>Intensive security training</h2>
@@ -198,7 +268,7 @@
         </div>
       </article>
       <article class="service-card technical-card">
-        <div class="service-image service-visual"><img src="assets/Servicesimages/Systemssupport.jpg" alt="CCTV camera and connected security systems" loading="lazy"><span class="service-number">03 / 05</span></div>
+        <div class="service-image service-visual"><img src="assets/Servicesimages/Systemssupport.jpg" alt="CCTV camera and connected security systems" loading="lazy"><span class="service-number">06 / 11</span></div>
         <div class="service-copy">
           <p class="service-role">Systems and support</p>
           <h2>Technical security</h2>
@@ -211,7 +281,7 @@
         </div>
       </article>
       <article class="service-card transit-card">
-        <div class="service-image service-visual"><img src="assets/Servicesimages/G%20Force%20Security%20Convoy%20on%20Highway.png" alt="G Force Security convoy accompanying a cargo truck on a highway" loading="lazy"><span class="service-number">04 / 05</span></div>
+        <div class="service-image service-visual"><img src="assets/img/assetsintransit.jpg" alt="G Force Security assets in transit protection" loading="lazy"><span class="service-number">07 / 11</span></div>
         <div class="service-copy">
           <p class="service-role">Specialist service</p>
           <h2>Assets in transit security</h2>
@@ -219,7 +289,7 @@
         </div>
       </article>
       <article class="service-card">
-        <div class="service-image service-visual"><img src="assets/Servicesimages/consultancy-security-gforce.jpg" alt="G Force Security team discussing a consultancy assessment" loading="lazy"><span class="service-number">05 / 05</span></div>
+        <div class="service-image service-visual"><img src="assets/Servicesimages/consultancy-security-gforce.jpg" alt="G Force Security team discussing a consultancy assessment" loading="lazy"><span class="service-number">08 / 11</span></div>
         <div class="service-copy">
           <p class="service-role">Reviews and assessments</p>
           <h2>Consultancy</h2>
@@ -228,6 +298,53 @@
             <li><strong>Background checks</strong><span>Confidential inquiries to verify relevant personal, professional or business information.</span></li>
             <li><strong>Risk assessments</strong><span>Identify potential security risks and practical measures that can help reduce them.</span></li>
             <li><strong>Technical security</strong><span>Review security systems and recommend technology suited to a site's protection needs.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Corporate security examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false"><img src="assets/img/cooporate1.jpeg" alt="G Force corporate security officer at a client site" loading="lazy"><span class="service-slide-caption">Corporate protection</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true"><img src="assets/img/cooporate2.jpeg" alt="G Force security personnel at a client location" loading="lazy"><span class="service-slide-caption">Professional presence</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true"><img src="assets/img/cooporate3.jpeg" alt="G Force security officer coordinating access at a site" loading="lazy"><span class="service-slide-caption">Access coordination</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true"><img src="assets/img/cooporate4.jpeg" alt="G Force security officer supporting a client site" loading="lazy"><span class="service-slide-caption">Client-site coverage</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true"><img src="assets/gallery/cooporate.jpg" alt="G Force security officer monitoring a public event" loading="lazy"><span class="service-slide-caption">Site and event support</span></div>
+          <span class="service-number">09 / 11</span>
+        </div>
+        <div class="service-copy">
+          <p class="service-role">Business and premises protection</p>
+          <h2>Corporate security</h2>
+          <p class="service-description">Corporate security helps protect banks, shopping malls, universities, offices and other institutions. We coordinate access management, staff and visitor safety, and site procedures around each organization's needs.</p>
+          <ul class="feature-details">
+            <li><strong>Banks and financial sites</strong><span>Support controlled access and a consistent security presence at financial premises.</span></li>
+            <li><strong>Malls and retail centres</strong><span>Help manage entrances, visitor movement and day-to-day site security.</span></li>
+            <li><strong>Universities and institutions</strong><span>Coordinate access and safety procedures for campuses, staff, students and visitors.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="service-card technical-card">
+        <div class="service-image service-visual"><img src="assets/img/Drawn.jpeg" alt="Drone used for aerial security surveillance" loading="lazy"><span class="service-number">10 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Aerial monitoring</p>
+          <h2>Drone surveillance</h2>
+          <p class="service-description">Aerial observation can give teams a broader view of large sites and changing situations. Where permitted, drone operators can provide live imagery to support assessment and coordination with the control room and personnel on the ground.</p>
+          <ul class="feature-details">
+            <li><strong>Wide-area reconnaissance</strong><span>Survey expansive locations and share useful visual context with the response team.</span></li>
+            <li><strong>Thermal imaging</strong><span>Thermal cameras can help identify heat signatures when conditions call for it.</span></li>
+            <li><strong>Ground-team coordination</strong><span>Relay aerial observations to support informed decisions in the field.</span></li>
+          </ul>
+          <p class="service-description">All flights are planned subject to applicable airspace rules and permissions.</p>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-image service-visual"><img src="assets/gallery/vip8.jpg" alt="G Force close protection personnel" loading="lazy"><span class="service-number">11 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Discreet personal security</p>
+          <h2>VIP protection</h2>
+          <p class="service-description">Close protection for executives, visiting delegations and other clients who need added reassurance. We shape the service around the person, their schedule and the level of support required.</p>
+          <ul class="feature-details">
+            <li><strong>Personal protection</strong><span>Professional security presence for day-to-day engagements and important occasions.</span></li>
+            <li><strong>Travel and event support</strong><span>Coordinate coverage for journeys, meetings and public appearances.</span></li>
+            <li><strong>Discreet coordination</strong><span>Work with the client or their representatives to support privacy and continuity.</span></li>
           </ul>
         </div>
       </article>
@@ -245,8 +362,34 @@
     </main>
 
     <footer>
-      <div class="container">G Force Security · Lusaka, Zambia · <a href="index.html">Back to home</a></div>
+      <div class="container footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html"><img src="assets/img/gforce-logo.jpg" alt="">G-Force</a>
+          <p class="footer-copyright">© 2026 G Force Security Limited · Lusaka, Zambia<br>Website content and the G Force logo are protected. All rights reserved.</p>
+        </div>
+        <nav class="footer-column" aria-label="Legal">
+          <h2 class="footer-heading">Legal</h2>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+        </nav>
+        <div class="footer-column">
+          <h2 class="footer-heading">Follow</h2>
+          <a href="https://www.facebook.com/GFORCEsecure/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+        <div class="footer-column">
+          <h2 class="footer-heading">Contact</h2>
+          <a href="mailto:info@gforce.africa">info@gforce.africa</a>
+          <a href="tel:+260964554554">+260 964 554 554</a>
+          <span>Plot 48 Matandiko Street, Lusaka</span>
+        </div>
+      </div>
     </footer>
+    <a class="whatsapp-float" href="https://wa.me/260964554554?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20security%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.2 18.3L4.4 28l5.9-1.6A12 12 0 1 0 16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.3 2.5 4 6.2 5.4 3.1 1.2 3.7 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.8-.5l-2.5-1.2c-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.6c.2-.2.3-.4.4-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.5Z" fill="currentColor"/></svg>
+    </a>
   </div>
   <script>
     const menuToggle = document.querySelector('.menu-toggle');
@@ -289,6 +432,67 @@
         serviceVisualObserver.observe(visual);
       });
     }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('[data-service-slideshow]').forEach((slideshow) => {
+      const slides = Array.from(slideshow.querySelectorAll('.service-slide'));
+      if (slides.length < 2) return;
+
+      let activeIndex = 0;
+      let timerId;
+      let isPaused = reducedMotion.matches;
+      let isHovered = false;
+      let hasFocus = false;
+
+      const showSlide = (nextIndex) => {
+        slides[activeIndex].classList.remove('is-active');
+        slides[activeIndex].setAttribute('aria-hidden', 'true');
+        activeIndex = nextIndex % slides.length;
+        slides[activeIndex].classList.add('is-active');
+        slides[activeIndex].setAttribute('aria-hidden', 'false');
+      };
+
+      const scheduleNextSlide = () => {
+        window.clearTimeout(timerId);
+        if (isPaused || isHovered || hasFocus || document.hidden) return;
+        timerId = window.setTimeout(() => {
+          showSlide(activeIndex + 1);
+          scheduleNextSlide();
+        }, 5200);
+      };
+
+      slideshow.addEventListener('mouseenter', () => {
+        isHovered = true;
+        scheduleNextSlide();
+      });
+      slideshow.addEventListener('mouseleave', () => {
+        isHovered = false;
+        scheduleNextSlide();
+      });
+      slideshow.addEventListener('focusin', () => {
+        hasFocus = true;
+        scheduleNextSlide();
+      });
+      slideshow.addEventListener('focusout', (event) => {
+        if (!slideshow.contains(event.relatedTarget)) {
+          hasFocus = false;
+          scheduleNextSlide();
+        }
+      });
+      document.addEventListener('visibilitychange', scheduleNextSlide);
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener('change', () => {
+          isPaused = reducedMotion.matches;
+          scheduleNextSlide();
+        });
+      } else if (reducedMotion.addListener) {
+        reducedMotion.addListener(() => {
+          isPaused = reducedMotion.matches;
+          scheduleNextSlide();
+        });
+      }
+
+      scheduleNextSlide();
+    });
   </script>
 </body>
 </html>
