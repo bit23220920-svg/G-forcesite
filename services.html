@@ -76,6 +76,15 @@
     .service-image { position: relative; height: clamp(190px, 25vw, 290px); overflow: hidden; background: #1b1c1e; }
     .service-image::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.65)); content: ""; }
     .service-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 450ms ease; }
+    #guarding .service-image img,
+    #rapid-response .service-image img,
+    #corporate-security .service-image img { object-fit: contain; }
+    #guarding .service-slide,
+    #rapid-response .service-slide,
+    #corporate-security .service-slide { transform: none; transition: opacity 900ms ease; }
+    #guarding .service-slide.is-active,
+    #rapid-response .service-slide.is-active,
+    #corporate-security .service-slide.is-active { transform: none; }
     .service-card:hover .service-image img { transform: translateY(-8px) scale(1.035); }
     .service-slideshow .service-slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.025); transition: opacity 900ms ease, transform 6s linear; }
     .service-slideshow .service-slide.is-active { z-index: 1; opacity: 1; transform: scale(1); }
@@ -300,7 +309,7 @@
           </ul>
         </div>
         <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Physical guarding examples">
-          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false"><img src="assets/gallery/frame-0025-32.00s.jpg" alt="G Force uniformed security officer on duty" loading="lazy"><span class="service-slide-caption">Unarmed guarding</span></div>
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false"><img src="assets/gallery/events/frame-0025-32.00s.jpg" alt="G Force uniformed security officer on duty" loading="lazy"><span class="service-slide-caption">Unarmed guarding</span></div>
           <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true"><img src="assets/gallery/armedguard.jpeg" alt="Armed G Force security guard beside a vehicle" loading="lazy"><span class="service-slide-caption">Armed guarding</span></div>
           <span class="service-number">01 / 11</span>
         </div>
@@ -335,7 +344,12 @@
         </div>
       </article>
       <article id="rapid-response" role="tabpanel" aria-labelledby="tab-rapid-response" tabindex="-1" class="service-card">
-        <div class="service-image service-visual"><img src="assets/img/rapidresponse.jpeg" alt="G Force rapid response security personnel" loading="lazy"><span class="service-number">04 / 11</span></div>
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Rapid response examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="false"><img src="assets/gallery/operations/rapid-response.jpeg" alt="G Force rapid response team beside a patrol vehicle" loading="lazy"><span class="service-slide-caption">Response team</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true"><img src="assets/gallery/operations/protection.jpg" alt="G Force personnel supporting a busy public event" loading="lazy"><span class="service-slide-caption">Operational support</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true"><img src="assets/gallery/operations/protection1.jpg" alt="G Force security personnel on an evening patrol" loading="lazy"><span class="service-slide-caption">Evening patrol</span></div>
+          <span class="service-number">04 / 11</span>
+        </div>
         <div class="service-copy">
           <p class="service-role">Incident response</p>
           <h2>Rapid response</h2>
@@ -396,11 +410,11 @@
       </article>
       <article id="corporate-security" role="tabpanel" aria-labelledby="tab-corporate-security" tabindex="-1" class="service-card">
         <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Corporate security examples">
-          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false"><img src="assets/img/cooporate1.jpeg" alt="G Force corporate security officer at a client site" loading="lazy"><span class="service-slide-caption">Corporate protection</span></div>
-          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true"><img src="assets/img/cooporate2.jpeg" alt="G Force security personnel at a client location" loading="lazy"><span class="service-slide-caption">Professional presence</span></div>
-          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true"><img src="assets/img/cooporate3.jpeg" alt="G Force security officer coordinating access at a site" loading="lazy"><span class="service-slide-caption">Access coordination</span></div>
-          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true"><img src="assets/img/cooporate4.jpeg" alt="G Force security officer supporting a client site" loading="lazy"><span class="service-slide-caption">Client-site coverage</span></div>
-          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true"><img src="assets/gallery/cooporate.jpg" alt="G Force security officer monitoring a public event" loading="lazy"><span class="service-slide-caption">Site and event support</span></div>
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false"><img src="assets/gallery/corporate/cooporate1.jpeg" alt="G Force corporate security officer at a client site" loading="lazy"><span class="service-slide-caption">Corporate protection</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate2.jpeg" alt="G Force security personnel at a client location" loading="lazy"><span class="service-slide-caption">Professional presence</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate3.jpeg" alt="G Force security officer coordinating access at a site" loading="lazy"><span class="service-slide-caption">Access coordination</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate4.jpeg" alt="G Force security officer supporting a client site" loading="lazy"><span class="service-slide-caption">Client-site coverage</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate.jpg" alt="G Force security officer monitoring a public event" loading="lazy"><span class="service-slide-caption">Site and event support</span></div>
           <span class="service-number">09 / 11</span>
         </div>
         <div class="service-copy">
@@ -609,8 +623,6 @@
       let activeIndex = 0;
       let timerId;
       let isPaused = reducedMotion.matches;
-      let isHovered = false;
-      let hasFocus = false;
 
       const showSlide = (nextIndex) => {
         slides[activeIndex].classList.remove('is-active');
@@ -622,31 +634,13 @@
 
       const scheduleNextSlide = () => {
         window.clearTimeout(timerId);
-        if (isPaused || isHovered || hasFocus || document.hidden) return;
+        if (isPaused || document.hidden) return;
         timerId = window.setTimeout(() => {
           showSlide(activeIndex + 1);
           scheduleNextSlide();
         }, 5200);
       };
 
-      slideshow.addEventListener('mouseenter', () => {
-        isHovered = true;
-        scheduleNextSlide();
-      });
-      slideshow.addEventListener('mouseleave', () => {
-        isHovered = false;
-        scheduleNextSlide();
-      });
-      slideshow.addEventListener('focusin', () => {
-        hasFocus = true;
-        scheduleNextSlide();
-      });
-      slideshow.addEventListener('focusout', (event) => {
-        if (!slideshow.contains(event.relatedTarget)) {
-          hasFocus = false;
-          scheduleNextSlide();
-        }
-      });
       document.addEventListener('visibilitychange', scheduleNextSlide);
       if (reducedMotion.addEventListener) {
         reducedMotion.addEventListener('change', () => {
