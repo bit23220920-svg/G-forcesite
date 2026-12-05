@@ -58,7 +58,7 @@
 
   var statusEl = document.getElementById("form-status");
   var submitBtn = document.getElementById("form-submit");
-  var siteEmail = "gforcesecure11@gmail.com";
+  var siteEmail = "info@gforce.africa";
 
   function setStatus(message, type) {
     statusEl.textContent = message;

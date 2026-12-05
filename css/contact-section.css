@@ -1,0 +1,16 @@
+#contact-us.contact-section-light {
+  background: #fff;
+  color: #1b1b1b;
+}
+
+#contact-us.contact-section-light h2 {
+  color: #1b1b1b;
+}
+
+#contact-us.contact-section-light p {
+  color: #555 !important;
+}
+
+#contact-us.contact-section-light [style*="color: var(--color-neutral-400)"] {
+  color: #626262 !important;
+}

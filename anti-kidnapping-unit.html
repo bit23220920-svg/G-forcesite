@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover G Force Security anti-kidnapping prevention and response planning.">
+  <title>Anti-Kidnapping Response Team | G Force Security</title>
+  <link rel="stylesheet" href="css/whatsapp.css">
+  <style>
+    :root { --accent:#ef321b; --text:#17191c; --muted:#60656b; --line:rgba(23,25,28,.14); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--text); background:#f1f2f3; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    a { color:inherit; }
+    .container { width:min(1180px,calc(100% - 40px)); margin:auto; }
+    .header { position:sticky; top:0; z-index:10; background:rgba(8,9,11,.96); border-bottom:1px solid rgba(255,255,255,.12); }
+    .header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+    .brand img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+    .back-link { color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; text-decoration:none; text-transform:uppercase; }
+    .back-link span { color:#ff6a54; margin-right:8px; }
+    .hero { position:relative; min-height:620px; display:flex; align-items:center; overflow:hidden; isolation:isolate; background:#17191c; color:#fff; }
+    .hero::before { position:absolute; z-index:0; inset:-6px; background:url("assets/gallery/operations/rapid-response.jpeg") center/cover no-repeat; filter:blur(3px); transform:scale(1.02); content:""; }
+    .hero::after { position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,.48) 66%,rgba(0,0,0,.3) 100%); content:""; }
+    .hero-reveal { position:absolute; z-index:2; inset:0; background:#17191c; transform-origin:right center; animation:ghost-image-reveal 1.6s cubic-bezier(.22,.61,.36,1) 350ms both; }
+    .hero-copy { position:relative; z-index:3; width:min(100%,1180px); margin:0 auto; padding:80px clamp(24px,8vw,120px); }
+    .eyebrow { margin:0 0 14px; color:#ff6a54; font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { max-width:760px; margin:0; font-size:clamp(44px,7vw,82px); line-height:.92; letter-spacing:-.05em; text-transform:uppercase; }
+    .hero-copy p:not(.eyebrow) { max-width:650px; margin:24px 0 0; color:#d7d9dc; font-size:18px; }
+    @keyframes ghost-image-reveal { to { transform:scaleX(0); } }
+    main { padding:72px 0; }
+    .detail-grid { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:clamp(40px,8vw,100px); }
+    .detail-grid h2 { margin:0; font-size:clamp(32px,5vw,52px); line-height:1.05; text-transform:uppercase; }
+    .capabilities { display:grid; gap:0; }
+    .capability { display:grid; grid-template-columns:44px 1fr; gap:18px; padding:22px 0; border-top:1px solid var(--line); }
+    .capability:last-child { border-bottom:1px solid var(--line); }
+    .capability span { color:var(--accent); font-size:11px; font-weight:800; }
+    .capability h3 { margin:0 0 4px; font-size:15px; text-transform:uppercase; }
+    .capability p { margin:0; color:var(--muted); font-size:14px; }
+    .cta { margin-top:64px; padding:40px; display:flex; align-items:center; justify-content:space-between; gap:24px; background:#e2e4e6; }
+    .cta h2 { margin:0; font-size:clamp(24px,4vw,38px); text-transform:uppercase; }
+    .cta a { min-height:48px; display:inline-flex; align-items:center; padding:0 18px; border-radius:999px; background:var(--accent); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; text-decoration:none; text-transform:uppercase; }
+    footer { padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    @media(max-width:760px) {
+      .container { width:min(100% - 32px,560px); }
+      .hero { min-height:620px; }
+      .hero-copy { padding:64px 24px; }
+      .detail-grid { grid-template-columns:1fr; }
+      .cta { align-items:flex-start; flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-reveal { animation:none; transform:scaleX(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="assets/img/gforce-logo.jpg" alt="G Force Security">G-Force</a>
+      <a class="back-link" href="services.html"><span>01</span> Back to services</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-reveal" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Protective response</p>
+      <h1>Anti-Kidnapping Response Team</h1>
+      <p>Focused prevention planning and coordinated support designed to reduce exposure, prepare families and organizations, and respond to elevated abduction risks.</p>
+    </div>
+  </section>
+  <main>
+    <div class="container">
+      <div class="detail-grid">
+        <h2>Prepared people. Clear procedures.</h2>
+        <div class="capabilities">
+          <article class="capability"><span>01</span><div><h3>Threat and route review</h3><p>We review relevant travel patterns, public exposure and the operating environment to identify avoidable risks. Findings are used to recommend practical safeguards suited to the client, their routine and the level of support required.</p></div></article>
+          <article class="capability"><span>02</span><div><h3>Protective travel measures</h3><p>Travel support is planned around the client's schedule, destinations and circumstances, with appropriate security arrangements agreed in advance. Plans can be reviewed as requirements change, helping clients move with greater confidence while keeping disruption to a minimum.</p></div></article>
+          <article class="capability"><span>03</span><div><h3>Emergency coordination</h3><p>Agreed contacts, clear reporting steps and professional communication help everyone understand how to raise a concern and what to expect next. The team coordinates with the client and relevant contacts to support a timely, measured response and appropriate follow-up.</p></div></article>
+        </div>
+      </div>
+      <div class="cta">
+        <h2>Arrange a confidential risk review</h2>
+        <a href="index.html#contact-us">Contact our team</a>
+      </div>
+    </div>
+  </main>
+  <footer><div class="container">© 2026 G Force Security Limited · Lusaka, Zambia</div></footer>
+  <a class="whatsapp-float" href="https://wa.me/260964554554?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20anti-kidnapping%20security%20planning." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.2 18.3L4.4 28l5.9-1.6A12 12 0 1 0 16 4Z" stroke="currentColor" stroke-width="2.2"/><path d="M11.5 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.3 2.5 4 6.2 5.4 3.1 1.2 3.7 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.4-.3-.8-.5l-2.5-1.2c-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.6c.2-.2.3-.4.4-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.5Z" fill="currentColor"/></svg></a>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore G Force Security services, including guarding, mobile patrol, crowd management, rapid response, corporate security, training, technical security, assets in transit security and consultancy.">
+  <title>Our Services | G Force Security</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1f2f3;
+      --surface: #fff;
+      --text: #17191c;
+      --muted: #5e6268;
+      --accent: #ef321b;
+      --line: rgba(23, 25, 28, 0.14);
+      --header-height: 77px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .page-shell { position: relative; isolation: isolate; background: var(--bg); }
+    .page-shell::before { position: absolute; z-index: -2; inset: 0 0 auto; height: calc(var(--header-height) + clamp(480px, 70vh, 760px)); background: url("assets/gallery/operations/protection1.jpg") center 100% / auto 135% no-repeat; filter: blur(3px); clip-path: inset(0); content: ""; }
+    .page-shell::after { position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--header-height) + clamp(480px, 70vh, 760px)); background: linear-gradient(180deg, transparent 0%, transparent 72%, var(--bg) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.16) 68%, rgba(0, 0, 0, 0.06)); pointer-events: none; content: ""; }
+    .site-header { position: sticky; top: 0; z-index: 2; background: rgba(8, 9, 11, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(14px); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; text-transform: uppercase; }
+    .brand-logo { width: 52px; height: 52px; display: block; border-radius: 50%; object-fit: cover; }
+    .brand-name { color: #fff; font-size: 15px; font-weight: 850; letter-spacing: 0.1em; white-space: nowrap; }
+    .header-links { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); }
+    .header-links a { display: flex; align-items: baseline; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .header-links a:not(.contact-link) { color: #fff; }
+    .header-link-number { color: var(--accent); font-size: 9px; }
+    .header-links .contact-link { padding: 10px 14px; color: #fff; background: var(--accent); border-radius: 999px; }
+    .header-links .contact-link .header-link-number { color: rgba(255, 255, 255, 0.78); }
+    .menu-toggle { display: none; width: 44px; height: 44px; padding: 11px; border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 50%; color: #fff; background: rgba(0, 0, 0, 0.16); cursor: pointer; }
+    .menu-toggle span { width: 20px; height: 2px; display: block; margin: 4px auto; background: currentColor; transition: transform 180ms ease, opacity 180ms ease; }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+    main { padding-bottom: 72px; }
+    .hero { min-height: clamp(480px, 70vh, 760px); padding: clamp(72px, 12vw, 144px) clamp(20px, 8vw, 120px); display: flex; align-items: center; color: #fff; }
+    .hero-content { width: min(100%, 900px); opacity: 0; transform: translateY(18px); animation: hero-fade-in 900ms cubic-bezier(0.23, 1, 0.32, 1) 140ms forwards; }
+    @keyframes hero-fade-in { to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { margin: 0 0 16px; color: #ff6a54; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+    h1 { max-width: 900px; margin: 0; color: #fff; font-size: clamp(44px, 8vw, 96px); font-weight: 900; letter-spacing: -0.055em; line-height: 0.91; text-transform: uppercase; }
+    .intro { max-width: 620px; margin: 24px 0 0; color: #f1f1f1; font-size: clamp(16px, 2vw, 19px); }
+    .service-layout { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); align-items: start; gap: clamp(22px, 3vw, 42px); }
+    .service-sidebar { position: sticky; top: calc(var(--header-height) + 18px); min-width: 0; max-height: calc(100vh - var(--header-height) - 36px); overflow-y: auto; }
+    .service-sidebar h2 { margin: 0 0 14px; font-size: 19px; }
+    .service-tabs { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .service-tabs a { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 8px; min-height: 46px; padding: 9px 11px; border-left: 3px solid transparent; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.3; text-decoration: none; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
+    .service-tab-number { color: #85898e; font-size: 10px; font-variant-numeric: tabular-nums; }
+    .service-tab-arrow { color: var(--accent); font-size: 15px; text-align: center; }
+    .service-tabs a[aria-selected="true"] { border-left-color: var(--accent); background: #17191c; color: #fff; }
+    .service-tabs a[aria-selected="true"] .service-tab-number { color: rgba(255,255,255,.62); }
+    .service-grid { min-width: 0; }
+    .service-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+    .service-card[hidden] { display: none !important; }
+    .service-image { position: relative; order: -1; width: 100%; height: auto; aspect-ratio: 16 / 8; overflow: hidden; background: #1b1c1e; }
+    .service-image::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.65)); content: ""; }
+    .service-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 450ms ease; }
+    .service-card:hover .service-image img { transform: translateY(-8px) scale(1.035); }
+    .service-slideshow .service-slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.025); transition: opacity 900ms ease, transform 6s linear; }
+    .service-slideshow .service-slide.is-active { z-index: 1; opacity: 1; transform: scale(1); }
+    .service-card:hover .service-slideshow img { transform: none; }
+    .service-slide-caption { position: absolute; z-index: 2; right: 18px; bottom: 14px; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8); }
+    .service-number { position: absolute; z-index: 1; bottom: 14px; left: 18px; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
+    .service-copy { padding: 24px; }
+    .service-role { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(23px, 3vw, 32px); font-weight: 850; line-height: 1.08; text-transform: uppercase; }
+    .service-description { margin: 14px 0 20px; color: var(--muted); font-size: 15px; }
+    .feature-details { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
+    .feature-details li { display: grid; gap: 4px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .feature-details strong { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .feature-details span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .service-visual.is-pending { opacity: 0; transform: translate(-72px, 28px); }
+    .service-visual.is-visible { animation: guarding-image-enter 950ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+    @keyframes guarding-image-enter {
+      0% { opacity: 0; transform: translate(-72px, 28px); }
+      68% { opacity: 1; transform: translate(0, -12px); }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 6px 9px; border: 1px solid var(--line); color: #41464c; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .specialist-teams { grid-column: 1 / -1; margin-top: 48px; }
+    .specialist-teams > .service-role { margin-bottom: 10px; }
+    .specialist-teams h2 { margin-bottom: 20px; font-size: clamp(30px, 5vw, 48px); }
+    .specialist-team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .specialist-team-card { position: relative; min-height: 300px; display: flex; align-items: flex-end; overflow: hidden; background: #17191c; color: #fff; text-decoration: none; isolation: isolate; }
+    .specialist-team-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+    .specialist-team-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.86)); content: ""; }
+    .specialist-team-card:hover img { transform: scale(1.035); }
+    .specialist-team-copy { width: 100%; padding: 28px; }
+    .specialist-team-copy small { display: block; margin-bottom: 8px; color: #ff6a54; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .specialist-team-copy h3 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 34px); line-height: 1.05; text-transform: uppercase; }
+    .specialist-team-copy p { max-width: 440px; margin: 0; color: rgba(255,255,255,.78); font-size: 14px; }
+    .specialist-team-link { display: inline-flex; margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid #ff6a54; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .service-sidebar a:focus-visible { outline-offset: -2px; }
+    .contact-cta { margin-top: 64px; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; background: #e2e4e6; border: 1px solid var(--line); }
+    .contact-cta h2 { font-size: clamp(28px, 4vw, 42px); }
+    .contact-cta p { max-width: 580px; margin: 10px 0 0; color: var(--muted); }
+    .cta-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; color: #fff; background: var(--accent); border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    footer { padding: 36px 0; border-top: 1px solid var(--line); color: var(--muted); background: var(--bg); font-size: 12px; }
+    .footer-grid { display: grid; grid-template-columns: minmax(220px, 1.3fr) repeat(3, minmax(140px, 1fr)); gap: 28px 36px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; }
+    .footer-brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .footer-copyright { max-width: 290px; margin: 14px 0 0; line-height: 1.7; }
+    .footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .footer-heading { margin: 0 0 3px; color: var(--text); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .footer-column a { color: var(--muted); text-decoration: none; }
+    .footer-column a:hover { color: var(--accent); }
+    @media (max-width: 899px) {
+      .service-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .service-sidebar { top: var(--header-height); z-index: 3; width: 100%; max-height: none; overflow: visible; padding: 10px 0; background: var(--bg); }
+      .service-sidebar h2 { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+      .service-tabs { display: flex; width: 100%; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
+      .service-tabs li { flex: 0 0 auto; }
+      .service-tabs a { min-height: 40px; display: flex; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); white-space: nowrap; }
+      .service-tabs a[aria-selected="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+      .service-tabs a[aria-selected="true"] .service-tab-number,
+      .service-tabs a[aria-selected="true"] .service-tab-arrow { color: #fff; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 32px, 560px); }
+      :root { --header-height: 69px; }
+      .header-inner { position: relative; min-height: 72px; gap: 12px; }
+      .brand { gap: 9px; }
+      .brand-logo { width: 46px; height: 46px; }
+      .brand-name { font-size: 13px; }
+      .menu-toggle { display: block; flex: 0 0 auto; }
+      .header-links { position: absolute; top: calc(100% - 1px); right: 0; left: 0; display: none; padding: 16px; background: #f1f2f3; border: 1px solid var(--line); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14); }
+      .header-links.is-open { display: grid; grid-template-columns: 1fr; gap: 4px; }
+      .header-links a { justify-content: flex-start; padding: 12px 10px; color: var(--text) !important; font-size: 11px; letter-spacing: 0.08em; }
+      .header-link-number { font-size: 9px; }
+      .header-links .contact-link { padding: 12px 10px; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+      .specialist-team-grid { grid-template-columns: 1fr; }
+      .service-copy { padding: 20px; }
+      .contact-cta { margin-top: 40px; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-copyright { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      .hero-content { opacity: 1; transform: none; animation: none; }
+      .service-slideshow .service-slide { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="G Force Security home">
+          <img class="brand-logo" src="assets/img/gforce-logo.jpg" alt="G Force Security">
+          <span class="brand-name">G-Force</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="header-links" id="main-navigation" aria-label="Main navigation">
+          <a href="index.html#about"><span class="header-link-number">00</span><span>About</span></a>
+          <a href="index.html#gallery"><span class="header-link-number">05</span><span>Gallery</span></a>
+          <a href="services.html" aria-current="page"><span class="header-link-number">01</span><span>Services</span></a>
+          <a class="contact-link" href="index.html#contact-us"><span class="header-link-number">02</span><span>Contact us</span></a>
+          <a href="index.html#vip"><span class="header-link-number">03</span><span>VIP</span></a>
+          <a href="index.html#partners"><span class="header-link-number">04</span><span>Partners</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="services-heading">
+        <div class="hero-content">
+          <p class="eyebrow">01 // Our services</p>
+          <h1 id="services-heading">Security services for diverse needs.</h1>
+          <p class="intro">From trained security personnel to technical systems and specialist advice, explore how G Force Security can support your safety requirements.</p>
+        </div>
+      </section>
+
+    <div class="container">
+      <div class="service-layout">
+        <aside class="service-sidebar" aria-labelledby="service-tabs-heading">
+          <h2 id="service-tabs-heading">Find a service</h2>
+          <nav aria-label="Service categories">
+            <ol class="service-tabs" role="tablist" aria-label="Security services">
+              <li><a id="tab-guarding" role="tab" href="#guarding" aria-controls="guarding" aria-selected="true" tabindex="0"><span class="service-tab-number">01</span><span>Physical guarding</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-mobile-patrol" role="tab" href="#mobile-patrol" aria-controls="mobile-patrol" aria-selected="false" tabindex="-1"><span class="service-tab-number">02</span><span>Mobile patrol</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-crowd-management" role="tab" href="#crowd-management" aria-controls="crowd-management" aria-selected="false" tabindex="-1"><span class="service-tab-number">03</span><span>Crowd management</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-rapid-response" role="tab" href="#rapid-response" aria-controls="rapid-response" aria-selected="false" tabindex="-1"><span class="service-tab-number">04</span><span>Rapid response</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-training" role="tab" href="#training" aria-controls="training" aria-selected="false" tabindex="-1"><span class="service-tab-number">05</span><span>Security training</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-technical-security" role="tab" href="#technical-security" aria-controls="technical-security" aria-selected="false" tabindex="-1"><span class="service-tab-number">06</span><span>Technical security</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-assets-in-transit" role="tab" href="#assets-in-transit" aria-controls="assets-in-transit" aria-selected="false" tabindex="-1"><span class="service-tab-number">07</span><span>Assets in transit</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-consultancy" role="tab" href="#consultancy" aria-controls="consultancy" aria-selected="false" tabindex="-1"><span class="service-tab-number">08</span><span>Consultancy</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-corporate-security" role="tab" href="#corporate-security" aria-controls="corporate-security" aria-selected="false" tabindex="-1"><span class="service-tab-number">09</span><span>Corporate security</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-drone-surveillance" role="tab" href="#drone-surveillance" aria-controls="drone-surveillance" aria-selected="false" tabindex="-1"><span class="service-tab-number">10</span><span>Drone surveillance</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+              <li><a id="tab-vip-protection" role="tab" href="#vip-protection" aria-controls="vip-protection" aria-selected="false" tabindex="-1"><span class="service-tab-number">11</span><span>VIP protection</span><span class="service-tab-arrow" aria-hidden="true">↓</span></a></li>
+            </ol>
+          </nav>
+        </aside>
+        <section class="service-grid" aria-label="Our security services">
+      <article id="guarding" class="service-card guarding-card" role="tabpanel" aria-labelledby="tab-guarding" tabindex="0">
+        <div class="service-copy">
+          <p class="service-role">On-site protection</p>
+          <h2>Physical guarding</h2>
+          <p class="service-description">Choose armed or unarmed guarding to suit your site, risk assessment and operating requirements. Our uniformed teams support a secure, professional presence at your premises.</p>
+          <ul class="feature-details">
+            <li><strong>Armed guarding</strong><span>Where appropriate and legally authorized, trained personnel provide an armed security presence based on the site risk assessment and agreed security plan.</span></li>
+            <li><strong>Unarmed guarding</strong><span>Professional guards provide access control, visitor assistance, patrol rounds and incident reporting without firearms.</span></li>
+          </ul>
+        </div>
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Physical guarding examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false"><img src="assets/gallery/events/frame-0025-32.00s.jpg" alt="G Force uniformed security officer on duty" loading="lazy"><span class="service-slide-caption">Unarmed guarding</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true"><img src="assets/gallery/operations/armedguard.jpeg" alt="Armed G Force security guard beside a vehicle" loading="lazy"><span class="service-slide-caption">Armed guarding</span></div>
+          <span class="service-number">01 / 11</span>
+        </div>
+      </article>
+      <article id="mobile-patrol" class="service-card mobile-patrol-card" role="tabpanel" aria-labelledby="tab-mobile-patrol" tabindex="0">
+        <div class="service-image service-visual">
+          <img src="assets/gallery/patrol/patrol.jpeg" alt="G Force mobile patrol vehicle" loading="lazy">
+          <span class="service-number">02 / 11</span>
+        </div>
+        <div class="service-copy">
+          <p class="service-role">Residential and site patrols</p>
+          <h2>Mobile patrol</h2>
+          <p class="service-description">Scheduled and responsive patrols provide a visible security presence for residential estates, neighbourhoods and other sites, checking perimeters and responding to reported concerns.</p>
+          <ul class="feature-details">
+            <li><strong>Estate and neighbourhood patrols</strong><span>Routine coverage for shared roads, entrances and common areas in residential communities.</span></li>
+            <li><strong>Perimeter and site checks</strong><span>Patrol teams check boundaries, access points and other agreed security-sensitive areas.</span></li>
+            <li><strong>Responsive coverage</strong><span>Mobile units can attend reported concerns and provide updates to designated contacts.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article id="crowd-management" class="service-card" role="tabpanel" aria-labelledby="tab-crowd-management" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/gallery/events/crowd-control.jpeg" alt="G Force Security team providing crowd control" loading="lazy"><span class="service-number">03 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Event and venue security</p>
+          <h2>Crowd management</h2>
+          <p class="service-description">Our trained teams help manage crowd flow, guide movement, control queues and maintain orderly access at events, venues and busy sites.</p>
+          <ul class="feature-details">
+            <li><strong>Crowd flow</strong><span>Positioned personnel help direct people safely and reduce congestion.</span></li>
+            <li><strong>Queue and access control</strong><span>Support orderly entry, screening and movement across controlled areas.</span></li>
+            <li><strong>Incident support</strong><span>Teams identify and escalate concerns while maintaining a calm environment.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article id="rapid-response" class="service-card" role="tabpanel" aria-labelledby="tab-rapid-response" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/gallery/operations/rapid-response.jpeg" alt="G Force rapid response security personnel" loading="lazy"><span class="service-number">04 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Incident response</p>
+          <h2>Rapid response</h2>
+          <p class="service-description">A rapid response service provides a prompt security presence when an alarm, incident or urgent concern is reported. Responders assess the situation, coordinate with the site contact and support appropriate next steps, including contacting emergency services when needed.</p>
+          <ul class="feature-details">
+            <li><strong>Alarm response</strong><span>Respond promptly to reported alarms and alert notifications at covered sites.</span></li>
+            <li><strong>Incident assessment</strong><span>Check the reported concern and communicate relevant updates to the designated contact.</span></li>
+            <li><strong>On-site coordination</strong><span>Support appropriate follow-up and contact emergency services where the situation requires it.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article id="training" class="service-card training-card" role="tabpanel" aria-labelledby="tab-training" tabindex="0">
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Security training examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2" aria-hidden="false"><img src="assets/services/intensive.png" alt="Security officer taking part in intensive training" loading="lazy"><span class="service-slide-caption">Training centre</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" aria-hidden="true"><img src="assets/gallery/training/training.jpeg" alt="G Force security personnel taking part in practical training" loading="lazy"><span class="service-slide-caption">Practical training</span></div>
+          <span class="service-number">05 / 11</span>
+        </div>
+        <div class="service-copy">
+          <p class="service-role">Training centre</p>
+          <h2>Intensive security training</h2>
+          <p class="service-description">G Force Security says it operates its own training centre with certified instructors. The profile lists basic security, shift leader, supervisor, rapid response, security manager, investigation and VIP protection training.</p>
+          <ul class="tags"><li>Basic security</li><li>Shift leader</li><li>VIP protection</li></ul>
+        </div>
+      </article>
+      <article id="technical-security" class="service-card technical-card" role="tabpanel" aria-labelledby="tab-technical-security" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/services/Systemssupport.jpg" alt="CCTV camera and connected security systems" loading="lazy"><span class="service-number">06 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Systems and support</p>
+          <h2>Technical security</h2>
+          <p class="service-description">Technical security design, installation, product support and maintenance, including access control, building management systems, CCTV, electric fencing, razor wire, panic buttons and security alerts.</p>
+          <ul class="feature-details">
+            <li><strong>Access control</strong><span>Control entry to designated areas and help ensure only authorized people can get in.</span></li>
+            <li><strong>Building management</strong><span>Connect and monitor building systems from a coordinated management point.</span></li>
+            <li><strong>CCTV</strong><span>Monitor key areas with cameras and review recorded footage when needed.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article id="assets-in-transit" class="service-card transit-card" role="tabpanel" aria-labelledby="tab-assets-in-transit" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/gallery/operations/assets-in-transit.jpg" alt="G Force Security assets in transit protection" loading="lazy"><span class="service-number">07 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Specialist service</p>
+          <h2>Assets in transit security</h2>
+          <p class="service-description">Our assets-in-transit service helps safeguard valuable cargo while it is transported between locations. Security arrangements can be tailored to the cargo, route and operational requirements.</p>
+        </div>
+      </article>
+      <article id="consultancy" class="service-card" role="tabpanel" aria-labelledby="tab-consultancy" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/services/consultancy-security-gforce.jpg" alt="G Force Security team discussing a consultancy assessment" loading="lazy"><span class="service-number">08 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Reviews and assessments</p>
+          <h2>Consultancy</h2>
+          <p class="service-description">Support for confidential background checks and commercial inquiries, security reviews and risk assessments, and technical security systems.</p>
+          <ul class="feature-details">
+            <li><strong>Background checks</strong><span>Confidential inquiries to verify relevant personal, professional or business information.</span></li>
+            <li><strong>Risk assessments</strong><span>Identify potential security risks and practical measures that can help reduce them.</span></li>
+            <li><strong>Technical security</strong><span>Review security systems and recommend technology suited to a site's protection needs.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article id="corporate-security" class="service-card" role="tabpanel" aria-labelledby="tab-corporate-security" tabindex="0">
+        <div class="service-image service-visual service-slideshow" data-service-slideshow role="group" aria-roledescription="carousel" aria-label="Corporate security examples">
+          <div class="service-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false"><img src="assets/gallery/corporate/cooporate1.jpeg" alt="G Force corporate security officer at a client site" loading="lazy"><span class="service-slide-caption">Corporate protection</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate2.jpeg" alt="G Force security personnel at a client location" loading="lazy"><span class="service-slide-caption">Professional presence</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate3.jpeg" alt="G Force security officer coordinating access at a site" loading="lazy"><span class="service-slide-caption">Access coordination</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate4.jpeg" alt="G Force security officer supporting a client site" loading="lazy"><span class="service-slide-caption">Client-site coverage</span></div>
+          <div class="service-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true"><img src="assets/gallery/corporate/cooporate.jpg" alt="G Force security officer monitoring a public event" loading="lazy"><span class="service-slide-caption">Site and event support</span></div>
+          <span class="service-number">09 / 11</span>
+        </div>
+        <div class="service-copy">
+          <p class="service-role">Business and premises protection</p>
+          <h2>Corporate security</h2>
+          <p class="service-description">Corporate security helps protect banks, shopping malls, universities, offices and other institutions. We coordinate access management, staff and visitor safety, and site procedures around each organization's needs.</p>
+          <ul class="feature-details">
+            <li><strong>Banks and financial sites</strong><span>Support controlled access and a consistent security presence at financial premises.</span></li>
+            <li><strong>Malls and retail centres</strong><span>Help manage entrances, visitor movement and day-to-day site security.</span></li>
+            <li><strong>Universities and institutions</strong><span>Coordinate access and safety procedures for campuses, staff, students and visitors.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article id="drone-surveillance" class="service-card technical-card" role="tabpanel" aria-labelledby="tab-drone-surveillance" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/gallery/operations/drone-surveillance.jpeg" alt="Drone used for aerial security surveillance" loading="lazy">        <span class="service-number">10 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Aerial monitoring</p>
+          <h2>Drone surveillance</h2>
+          <p class="service-description">Aerial observation can give teams a broader view of large sites and changing situations. Where permitted, drone operators can provide live imagery to support assessment and coordination with the control room and personnel on the ground.</p>
+          <ul class="feature-details">
+            <li><strong>Wide-area reconnaissance</strong><span>Survey expansive locations and share useful visual context with the response team.</span></li>
+            <li><strong>Thermal imaging</strong><span>Thermal cameras can help identify heat signatures when conditions call for it.</span></li>
+            <li><strong>Ground-team coordination</strong><span>Relay aerial observations to support informed decisions in the field.</span></li>
+          </ul>
+          <p class="service-description">All flights are planned subject to applicable airspace rules and permissions.</p>
+        </div>
+      </article>
+      <article id="vip-protection" class="service-card" role="tabpanel" aria-labelledby="tab-vip-protection" tabindex="0">
+        <div class="service-image service-visual"><img src="assets/gallery/vip/vip8.jpg" alt="G Force close protection personnel" loading="lazy"><span class="service-number">11 / 11</span></div>
+        <div class="service-copy">
+          <p class="service-role">Discreet personal security</p>
+          <h2>VIP protection</h2>
+          <p class="service-description">Close protection for executives, visiting delegations and other clients who need added reassurance. We shape the service around the person, their schedule and the level of support required.</p>
+          <ul class="feature-details">
+            <li><strong>Personal protection</strong><span>Professional security presence for day-to-day engagements and important occasions.</span></li>
+            <li><strong>Travel and event support</strong><span>Coordinate coverage for journeys, meetings and public appearances.</span></li>
+            <li><strong>Discreet coordination</strong><span>Work with the client or their representatives to support privacy and continuity.</span></li>
+          </ul>
+        </div>
+      </article>
+        </section>
+      </div>
+      <section class="specialist-teams" aria-labelledby="specialist-teams-heading">
+        <p class="service-role">12 / 12</p>
+        <h2 id="specialist-teams-heading">Specialist teams</h2>
+        <div class="specialist-team-grid">
+          <a class="specialist-team-card" href="ghost-unit.html">
+            <img src="assets/Specialist%20teams/Gunit.jpeg" alt="G Force Gunit specialist team" loading="lazy">
+            <div class="specialist-team-copy">
+              <small>Specialist operations</small>
+              <h3>Ghost Response Unit</h3>
+              <p>Low-profile mobile coverage for sensitive assignments, discreet observation and rapid intervention.</p>
+              <span class="specialist-team-link">Explore the unit</span>
+            </div>
+          </a>
+          <a class="specialist-team-card" href="anti-kidnapping-unit.html">
+            <img src="assets/gallery/operations/rapid-response.jpeg" alt="G Force rapid response team" loading="lazy">
+            <div class="specialist-team-copy">
+              <small>Protective response</small>
+              <h3>Anti-Kidnapping Response Team</h3>
+              <p>Prepared response planning, prevention measures and coordinated support for serious abduction threats.</p>
+              <span class="specialist-team-link">Explore the team</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="contact-cta" aria-labelledby="contact-heading">
+        <div>
+          <p class="eyebrow">Let's discuss your needs</p>
+          <h2 id="contact-heading">Looking for the right security solution?</h2>
+          <p>Tell us what you need protected and our team can discuss suitable services and recommend an appropriate scope.</p>
+        </div>
+        <a class="cta-link" href="index.html#contact">Contact our team</a>
+      </section>
+    </div>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html"><img src="assets/img/gforce-logo.jpg" alt="">G-Force</a>
+          <p class="footer-copyright">© 2026 G Force Security Limited · Lusaka, Zambia<br>Website content and the G Force logo are protected. All rights reserved.</p>
+        </div>
+        <nav class="footer-column" aria-label="Legal">
+          <h2 class="footer-heading">Legal</h2>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+        </nav>
+        <div class="footer-column">
+          <h2 class="footer-heading">Follow</h2>
+          <a href="https://www.facebook.com/GFORCEsecure/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+        <div class="footer-column">
+          <h2 class="footer-heading">Contact</h2>
+          <a href="mailto:info@gforce.africa">info@gforce.africa</a>
+          <a href="tel:+260964554554">+260 964 554 554</a>
+          <span>Plot 48 Matandiko Street, Lusaka</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNavigation = document.querySelector('#main-navigation');
+    if (menuToggle && mainNavigation) {
+      menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+        mainNavigation.classList.toggle('is-open', !isExpanded);
+      });
+      mainNavigation.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation menu');
+          mainNavigation.classList.remove('is-open');
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation menu');
+          mainNavigation.classList.remove('is-open');
+          menuToggle.focus();
+        }
+      });
+    }
+    const serviceTablist = document.querySelector('[role="tablist"]');
+    const serviceTabs = serviceTablist ? Array.from(serviceTablist.querySelectorAll('[role="tab"]')) : [];
+    const servicePanels = serviceTabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+    const activateServiceTab = (activeTab) => {
+      serviceTabs.forEach((tab, index) => {
+        const isActive = tab === activeTab;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        if (servicePanels[index]) servicePanels[index].hidden = !isActive;
+      });
+    };
+    if (serviceTabs.length && servicePanels.every(Boolean)) {
+      const initialTab = serviceTabs.find((tab) => tab.hash === window.location.hash) || serviceTabs[0];
+      activateServiceTab(initialTab);
+      serviceTabs.forEach((tab) => {
+        tab.addEventListener('click', () => activateServiceTab(tab));
+      });
+      serviceTablist.addEventListener('keydown', (event) => {
+        const currentIndex = serviceTabs.indexOf(event.target.closest('[role="tab"]'));
+        if (currentIndex === -1) return;
+        let nextIndex = currentIndex;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % serviceTabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + serviceTabs.length) % serviceTabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = serviceTabs.length - 1;
+        else return;
+        event.preventDefault();
+        serviceTabs[nextIndex].focus();
+        serviceTabs[nextIndex].click();
+      });
+      window.addEventListener('hashchange', () => {
+        const tab = serviceTabs.find((candidate) => candidate.hash === window.location.hash);
+        if (tab) activateServiceTab(tab);
+      });
+    }
+
+    const serviceVisuals = document.querySelectorAll('.service-visual');
+    if (serviceVisuals.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const serviceVisualObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('is-pending');
+          entry.target.classList.add('is-visible');
+          serviceVisualObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.2 });
+      serviceVisuals.forEach((visual) => {
+        visual.classList.add('is-pending');
+        serviceVisualObserver.observe(visual);
+      });
+    }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('[data-service-slideshow]').forEach((slideshow) => {
+      const slides = Array.from(slideshow.querySelectorAll('.service-slide'));
+      if (slides.length < 2) return;
+
+      let activeIndex = 0;
+      let timerId;
+      let isPaused = reducedMotion.matches;
+      let isHovered = false;
+      let hasFocus = false;
+
+      const showSlide = (nextIndex) => {
+        slides[activeIndex].classList.remove('is-active');
+        slides[activeIndex].setAttribute('aria-hidden', 'true');
+        activeIndex = nextIndex % slides.length;
+        slides[activeIndex].classList.add('is-active');
+        slides[activeIndex].setAttribute('aria-hidden', 'false');
+      };
+
+      const scheduleNextSlide = () => {
+        window.clearTimeout(timerId);
+        if (isPaused || isHovered || hasFocus || document.hidden) return;
+        timerId = window.setTimeout(() => {
+          showSlide(activeIndex + 1);
+          scheduleNextSlide();
+        }, 5200);
+      };
+
+      slideshow.addEventListener('mouseenter', () => {
+        isHovered = true;
+        scheduleNextSlide();
+      });
+      slideshow.addEventListener('mouseleave', () => {
+        isHovered = false;
+        scheduleNextSlide();
+      });
+      slideshow.addEventListener('focusin', () => {
+        hasFocus = true;
+        scheduleNextSlide();
+      });
+      slideshow.addEventListener('focusout', (event) => {
+        if (!slideshow.contains(event.relatedTarget)) {
+          hasFocus = false;
+          scheduleNextSlide();
+        }
+      });
+      document.addEventListener('visibilitychange', scheduleNextSlide);
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener('change', () => {
+          isPaused = reducedMotion.matches;
+          scheduleNextSlide();
+        });
+      } else if (reducedMotion.addListener) {
+        reducedMotion.addListener(() => {
+          isPaused = reducedMotion.matches;
+          scheduleNextSlide();
+        });
+      }
+
+      scheduleNextSlide();
+    });
+  </script>
+</body>
+</html>
