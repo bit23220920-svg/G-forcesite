@@ -2,10 +2,36 @@
   --about-accent: #e2231a;
   --about-slide-duration: 5000ms;
   --about-transition-speed: 900ms;
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-top: 1px solid rgba(0, 0, 0, .1);
-  background: #fff;
+  background: linear-gradient(180deg, #dfe3e7 0%, #eceef0 55%, #f4f5f6 100%);
   color: #1b1b1b;
+}
+
+/* G Force logo as a soft, blurred white watermark behind the About content */
+#about::before {
+  position: absolute;
+  z-index: -1;
+  top: 4%;
+  right: -4%;
+  width: min(640px, 62vw);
+  aspect-ratio: 831 / 867;
+  background: url("../assets/img/gforce-logo-white.png") center / contain no-repeat;
+  filter: blur(4px) drop-shadow(0 10px 36px rgba(20, 30, 45, .16));
+  opacity: .95;
+  pointer-events: none;
+  content: "";
+}
+
+@media (max-width: 760px) {
+  #about::before {
+    top: 2%;
+    right: -30%;
+    width: 120vw;
+    opacity: .8;
+  }
 }
 
 #about *,
