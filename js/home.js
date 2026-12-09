@@ -191,46 +191,52 @@
       'assets/gallery/vip9.jpg',
       'assets/gallery/vip10.jpg',
       'assets/gallery/vip/vip.jpg'
-    ];
-    vipImagePaths.forEach((imagePath, index) => {
+    ].concat(Array.from({ length: 15 }, (_, i) => 'assets/gallery/vip/escort-' + String(i + 1).padStart(2, '0') + '.jpg'));
+    const concertImagePaths = Array.from({ length: 7 }, (_, i) => 'assets/gallery/concert/concert-' + String(i + 1).padStart(2, '0') + '.jpg');
+    [{ paths: vipImagePaths, label: 'VIP', alt: 'G Force Security VIP protection', title: 'VIP protection', text: 'Close protection and VIP security.' },
+      { paths: concertImagePaths, label: 'Live Events', alt: 'G Force Security at a live concert', title: 'Concert security', text: 'Crowd and stage security at live events.' }].forEach((set) => set.paths.forEach((imagePath, index) => {
       const figure = document.createElement('figure');
       figure.className = 'gforce-gallery-item';
       const image = document.createElement('img');
       image.src = imagePath;
-      image.alt = 'G Force Security VIP protection, photo ' + (index + 1);
+      image.alt = set.alt + ', photo ' + (index + 1);
       image.loading = 'lazy';
       const copy = document.createElement('div');
       copy.className = 'gforce-gallery-copy';
       const eyebrow = document.createElement('small');
-      eyebrow.textContent = 'G Force Security / VIP';
+      eyebrow.textContent = 'G Force Security / ' + set.label;
       const title = document.createElement('strong');
-      title.textContent = 'VIP protection';
+      title.textContent = set.title;
       const description = document.createElement('span');
-      description.textContent = 'Close protection and VIP security.';
+      description.textContent = set.text;
       const number = document.createElement('figcaption');
       number.textContent = String(index + 1).padStart(2, '0');
       copy.append(eyebrow, title, description);
       figure.append(image, copy, number);
       galleryGrid.appendChild(figure);
-    });
+    }));
     const galleryGroups = [
       { title: 'Arrivals & Procession', start: 0, end: 12 },
       { title: 'Graduation Ceremony', start: 12, end: 40 },
       { title: 'Event Grounds', start: 40, end: 48 },
-      { title: 'VIP', start: 48, end: 59, cover: 'assets/gallery/VIPprotection1.jpeg' }
+      { title: 'VIP', start: 48, end: 48 + vipImagePaths.length, cover: 'assets/gallery/VIPprotection1.jpeg' },
+      { title: 'Concert Security', start: 48 + vipImagePaths.length, end: 48 + vipImagePaths.length + concertImagePaths.length, cover: 'assets/gallery/concert/concert-02.jpg' }
     ];
     const galleryItems = Array.from(document.querySelectorAll('.gforce-gallery-item'));
     const galleryCollections = document.querySelector('.gforce-gallery-collections');
     const galleryCollectionsWindow = document.querySelector('.gforce-gallery-collections-window');
-    if (galleryItems.length !== 48 + vipImagePaths.length || !galleryCollections || !galleryCollectionsWindow) {
+    if (galleryItems.length !== 48 + vipImagePaths.length + concertImagePaths.length || !galleryCollections || !galleryCollectionsWindow) {
       return;
     }
     galleryGroups.forEach((group, groupIndex) => {
       group.items = galleryItems.slice(group.start, group.end);
-      if (group.title === 'Graduation Ceremony') {
+      const hiddenPhotos = {
+        'Graduation Ceremony': ['17', '19', '26', '31']
+      };
+      if (hiddenPhotos[group.title]) {
         group.items = group.items.filter((item) => {
-          const imageNumber = item.querySelector('figcaption').textContent.trim();
-          return imageNumber !== '17' && imageNumber !== '19';
+          const imageNumber = item.querySelector('figcaption').textContent.trim().replace(/^0/, '');
+          return hiddenPhotos[group.title].indexOf(imageNumber) === -1;
         });
       }
       const firstImage = group.items[0].querySelector('img');
@@ -246,7 +252,7 @@
       const copy = document.createElement('span');
       copy.className = 'gforce-gallery-card-copy';
       const eyebrow = document.createElement('small');
-      eyebrow.textContent = group.title === 'VIP' ? 'VIP protection' : 'University graduation';
+      eyebrow.textContent = group.title === 'VIP' ? 'VIP protection' : group.title === 'Concert Security' ? 'Live events' : 'University graduation';
       const title = document.createElement('strong');
       title.textContent = group.title;
       const count = document.createElement('span');
